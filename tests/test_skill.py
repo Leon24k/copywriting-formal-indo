@@ -80,6 +80,14 @@ def test_lint_spesifikasi_dan_gaya():
     assert not any(t[0] == 5 for t in temuan), "istilah miring & kode tidak ditandai"
 
 
+def test_contoh_readme():
+    """Perbandingan sebelum/sesudah di README harus tetap benar."""
+    contoh = AKAR / "examples"
+    assert len(Lint(baca_baris(contoh / "sebelum.md")).jalankan()) >= 20
+    for nama in ("sesudah.md", "sop-backup-core-banking.md"):
+        assert not Lint(baca_baris(contoh / nama)).jalankan(), nama
+
+
 def test_semua_template_build_dan_lint():
     with tempfile.TemporaryDirectory() as tmp:
         for tpl in sorted((AKAR / "templates").glob("*.md")):

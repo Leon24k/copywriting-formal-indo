@@ -1,108 +1,193 @@
+<div align="center">
+
 # copywriting-formal-indo
 
-Skill Claude Code untuk **menulis, menyunting, dan memeriksa dokumen formal berbahasa Indonesia**
-(ragam baku, kalimat efektif) dan menghasilkannya sebagai **Word (.docx)**.
+**Formal Indonesian writing for AI coding agents, delivered as polished Word documents.**
 
-| Domain | Contoh dokumen |
-|---|---|
-| Teknis & korporat | kebijakan, SOP/prosedur gaya ISO dan perbankan, prosedur backup–restore, DRP/BCP, BRD, FSD/SRS/SKPL, TSD/SDD/DPPL, laporan |
-| Naskah dinas | SK, peraturan direksi/rektor, surat edaran, surat tugas, nota dinas, surat keterangan |
-| Hukum | perjanjian, PKS, MoU, NDA, addendum, surat kuasa, PKWT, surat peringatan, berita acara, somasi, keputusan sirkuler |
+An [Agent Skill](https://agentskills.io) that teaches your agent to write, edit, and check formal
+Indonesian (*bahasa Indonesia ragam baku*): SOPs, banking and ISO procedures, FSD/TSD
+specifications, official decrees, and contracts. It ships the rules, the templates, a linter, and a
+`.docx` builder.
 
-Acuan: EYD V, KBBI VI, PASTI Badan Bahasa, BSN PSN 08, ISO/IEC/IEEE 29148, ISO/IEC 27001:2022,
-ISO 22301, POJK 11/POJK.03/2022, PADK OJK 1/2026, SEOJK 29/2022, Lampiran II UU 12/2011,
-ANRI 5/2021, dan KUHPerdata. Riset dilakukan per 24 Oktober 2026.
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-6f42c1)
+![Output](https://img.shields.io/badge/output-.docx-2b579a)
+![Python](https://img.shields.io/badge/python-3.9%2B-3776ab)
+![Language](https://img.shields.io/badge/bahasa-Indonesia-c8102e)
 
-Kerangka awal diilhami [claude-skill-indonesian-latex](https://github.com/dasarpemrograman/claude-skill-indonesian-latex)
-(router per jenis dokumen, daftar kata terlarang, checklist audit). Isinya ditulis ulang dan diperluas.
+![Demo: lint a typical draft, rewrite it, build a full SOP, open it in Word](docs/demo.gif)
 
-## Isi
+</div>
 
-```
-SKILL.md                       router, alur kerja, kaidah universal, checklist, belajar dari koreksi
-jenis/
-  kebijakan-sop.md             kebijakan, SOP, backup-restore, DRP/BCP, kendali dokumen (OJK, ISO)
-  spesifikasi.md               BRD, FSD/SRS/SKPL, TSD/SDD/DPPL, cara menulis kebutuhan
-  keputusan-naskah-dinas.md    SK, peraturan internal, surat edaran, surat tugas, nota dinas
-  kontrak.md · kuasa.md · ketenagakerjaan.md · pernyataan-berita-acara-somasi.md · korporasi.md
-references/
-  gaya-formal.md               kalimat efektif, nominalisasi, kata modal, padanan istilah TI, notasi EYD
-  bahasa-hukum.md              Lampiran II UU 12/2011, angka, rujukan pasal
-  wajib-notaris-meterai.md     akta notaris/PPAT, meterai, saksi, tanda tangan elektronik
-  format-naskah.md             sintaks naskah -> Word, profil kertas/huruf/margin
-templates/                     29 kerangka siap isi
-data/kata.tsv                  181 aturan ejaan/gaya/kaidah yang dibaca mesin
-data/kustom.tsv                koreksi yang dipelajari dari pengguna
-scripts/
-  build_docx.py                naskah -> .docx (+ PDF pratinjau via LibreOffice)
-  lint.py                      pemeriksa .md / .docx
-  terbilang.py                 angka/rupiah/tanggal -> huruf, hari dihitung
-tests/test_skill.py
-```
+## Why
 
-## Fitur Word
+AI agents write Indonesian that reads fine in chat but fails in a bank audit, a government office,
+or a contract review. They split words that must be joined ("di lakukan"), translate English word
+for word ("melakukan pengecekan"), use the wrong time notation, write requirements that can't be
+tested, and cite regulations that were revoked months ago. This skill gives the agent the rules,
+**checks its output with a linter**, and formats the result to Indonesian documentation standards.
 
-- Profil `dokumen` (A4, Arial 11), `kontrak`, `keputusan` (F4, Bookman), dan `surat`.
-- Judul bernomor otomatis 1 / 1.1 / 1.1.1 memakai gaya Heading Word, dengan **daftar isi otomatis**.
-- Kepala halaman berisi nomor, judul, dan versi dokumen, plus **label klasifikasi**.
-  Kaki halaman "Halaman x dari y".
-- Tabel berkepala arsir dengan takarir **Tabel n.** dan **Gambar n.** otomatis.
-  Lebar kolom tidak memotong kata.
-- Blok perintah/kode monospasi berarsir, kotak catatan/PERHATIAN, sisip gambar.
-- Untuk dokumen hukum: pasal/ayat/huruf dengan indentasi gantung, kotak paraf di setiap halaman,
-  kotak meterai, dan blok tanda tangan yang tidak terpisah dari teks terakhir.
-- Hasil diverifikasi dengan render **MS Word** dan LibreOffice.
+### Before and after
 
-## Pemeriksa otomatis (lint)
+| Typical draft (normal diction) | With `copywriting-formal-indo` | What changed |
+|---|---|---|
+| Backup database core banking **di lakukan** setiap hari **jam 23:00 WIB**. | Rekam cadang (*backup*) basis data *core banking* dijalankan setiap hari **pukul 23.00 WIB**. | passive prefix *di-* is joined to the verb; EYD V writes clock times as *pukul* + dot; standard term (OJK uses *rekam cadang*); foreign words in italics |
+| Apabila backup gagal maka operator **akan melakukan pengecekan** dan backup ulang **secepatnya**. | Apabila rekam cadang gagal, Operator Pusat Data **harus** menjalankan ulang *job* paling banyak 1 (satu) kali dan, jika tetap gagal, mengeskalasi ke Kepala Bagian Infrastruktur **paling lambat 1 (satu) jam**. | named actor; obligation as *harus*; direct verb instead of nominalization; measurable deadline instead of "as soon as possible" |
+| Data backup di simpan di server DRC **dimana** retensinya **adalah merupakan** 30 hari. | Salinan rekam cadang disimpan di DRC dengan masa retensi 30 hari. | no *dimana* as a relative pronoun; no pleonasm |
+| KF-01 \| Sistem **akan** menampilkan saldo dengan **cepat** dan **user friendly**. | KF-001 \| Sistem **harus** menampilkan saldo **paling lama 2 detik** setelah pengguna memilih menu Saldo. | requirements use *harus* (BSN), are measurable (ISO/IEC/IEEE 29148), and have fixed-width IDs |
+| **Kepada Yth.** Bapak Direktur, ... perjanjian yang sudah **di tanda tangani** dan **bermaterai Rp 6.000,-**. | **Yth.** Direktur Utama, ... perjanjian yang telah **ditandatangani** dan **bermeterai Rp10.000**. | official letter form; KBBI spelling; current stamp duty (UU 10/2020) |
 
-| Kode | Memeriksa |
-|---|---|
-| KATA | ejaan (KBBI VI/EYD V), nominalisasi ("melakukan pengecekan"), kalke, pleonasme, istilah asing tanpa miring, "di akses", "mengupdate", "pukul 09:00", meterai, Rp |
-| SPEK | ID kebutuhan ganda atau dua skema, "akan" sebagai pengganti "harus", kata tidak terukur (cepat, mudah, tidak pernah), kebutuhan tanpa kata modal |
-| TERBILANG | angka tidak cocok dengan huruf |
-| HARI | nama hari tidak cocok dengan tanggal |
-| PASAL | pasal/ayat loncat; rujukan ke pasal yang tidak ada |
-| ISTILAH | istilah definisi tidak konsisten |
-| SK | Menimbang, urutan hierarki dan kronologi Mengingat, diktum KESATU, klausul berlaku |
-| KONTRAK | forum ganda atau tidak ada, hukum yang berlaku, denda tanpa batas, keadaan kahar, 1266 tanpa 1267 |
-| ISIAN | sisa placeholder |
+The linter finds **27 issues** in the draft above. The revised version is clean. Both files are in
+[`examples/`](examples) and are covered by the test suite.
 
-Aturan diturunkan dari pembedahan dokumen nyata:
-- 8 perjanjian;
-- 6 SK;
-- 6 SOP/kebijakan (Pemkot Surakarta, universitas, Diskominfo Batam, Telkom, Bank Ina);
-- 5 SKPL/DPPL.
+## What it covers
 
-Rinciannya ada di file `jenis/`.
+| Domain | Documents | Standards applied |
+|---|---|---|
+| **Technical & corporate** | Policies, SOPs and work instructions, backup and restore procedures, DRP/BCP, BRD, FSD/SRS, TSD/SDD, reports | POJK 11/POJK.03/2022, PADK OJK 1/2026, SEOJK 29/2022, ISO/IEC 27001:2022, ISO 22301, ISO/IEC/IEEE 29148, BSN PSN 08 |
+| **Official correspondence** (*naskah dinas*) | Decrees (SK), internal regulations, circulars, assignment letters, memos, certificates | Lampiran II UU 12/2011, ANRI 5/2021, Permendagri 1/2023 |
+| **Legal** | Contracts, cooperation agreements (PKS), MoUs, NDAs, addenda, powers of attorney, employment contracts (PKWT), warning letters, minutes, demand letters, shareholder resolutions | KUHPerdata, UU 40/2007, UU 10/2020, UU 24/2009, SEMA |
+| **All of the above** | Effective sentences, modal verbs, IT terminology, spelling, notation | EYD V, KBBI VI, Badan Bahasa term database (PASTI) |
 
-## Pemasangan
+There are **29 ready-to-fill templates** in [`templates/`](templates). Every regulatory reference
+was researched against primary sources as of **October 2026**. Items that could not be verified are
+marked in the files.
+
+![Pages of a generated SOP: cover, table of contents, sections, procedure table](docs/pages.png)
+
+## Quick start
+
+**1. Clone and install** (Python 3.9+):
 
 ```bash
-git clone <repo-privat> ~/.claude/skills/copywriting-formal-indo
-python -m pip install -r ~/.claude/skills/copywriting-formal-indo/requirements.txt
+git clone https://github.com/Leon24k/copywriting-formal-indo.git
+cd copywriting-formal-indo
+python -m pip install -r requirements.txt
+python install.py
 ```
 
-Pemakaian di Claude Code cukup dengan bahasa biasa. Contoh:
-- "buatkan SOP backup restore untuk core banking"
-- "rapikan narasi FSD ini biar formal"
-- "buat SK pembentukan tim"
-- "periksa kontrak ini" (lampirkan .docx)
+`install.py` copies the skill to `~/.agents/skills/`, the shared folder most agents read. It also
+installs into the folder of every other agent it detects on your machine. Restart your agent
+afterwards.
 
-## Pemakaian manual
+**2. Ask your agent**, in Indonesian or English:
+
+> Buatkan SOP backup dan restore basis data core banking untuk PT Bank Contoh, format Word.
+
+> Rewrite this FSD section in formal Indonesian and check it with the linter.
+
+> Periksa kontrak ini dan tandai klausul yang bermasalah. *(attach the .docx)*
+
+The agent picks the matching template, drafts the document, runs the linter, fixes the findings,
+and builds the `.docx`.
+
+### Install options
 
 ```bash
-python scripts/lint.py naskah.md            # atau dokumen.docx
-python scripts/build_docx.py naskah.md --pdf
-python scripts/terbilang.py tanggal 2026-10-24
+python install.py --list                    # supported agents and their folders
+python install.py --agent claude codex      # only these agents
+python install.py --project path/to/repo    # project-level (.agents/skills + .claude/skills)
+python install.py --link                    # symlink instead of copy (handy while editing the skill)
+python install.py --uninstall
+```
+
+### Supported agents
+
+| Agent | Skill folder used by `install.py` | Invoke |
+|---|---|---|
+| Codex (CLI, IDE, app) | `~/.agents/skills/` | automatic or `$copywriting-formal-indo` |
+| Cursor, GitHub Copilot (VS Code and CLI), OpenCode, Windsurf / Devin Desktop, Cline, Roo Code, Goose, Amp, Qwen Code, Kimi Code, Gemini CLI | `~/.agents/skills/` | automatic, or `/copywriting-formal-indo` where supported |
+| Claude Code | `~/.claude/skills/` | automatic or `/copywriting-formal-indo` |
+| Antigravity (app, IDE, `agy` CLI) | `~/.gemini/config/skills/`, `~/.gemini/antigravity-cli/skills/` | automatic or `/copywriting-formal-indo` |
+| Kiro | `~/.kiro/skills/` | automatic or `/copywriting-formal-indo` |
+| ZCode (Z.ai) | `~/.zcode/skills/` | automatic or `$copywriting-formal-indo` |
+
+The skill follows the open [Agent Skills specification](https://agentskills.io/specification): a
+`SKILL.md` with `name` and `description`, plus `scripts/`, `references/`, and supporting folders.
+Any other client that supports the spec can use it. Point the client at the cloned folder, or copy
+it into the client's skills folder.
+
+> Agents that read both `~/.claude/skills` and `~/.agents/skills` (OpenCode, Cursor, Copilot, Goose,
+> Amp) may list the skill twice. The copies are identical, so this is harmless. To avoid it, install
+> with `--agent universal`.
+
+## How it works
+
+```
+your request ─► SKILL.md router ─► jenis/<type>.md rules + references/gaya-formal.md
+                                         │
+                       templates/<type>.md (draft in a light markdown syntax)
+                                         │
+                 scripts/lint.py ──► fix findings ──► scripts/build_docx.py ──► .docx (+ PDF preview)
+```
+
+- **Rules**: one file per document family in [`jenis/`](jenis), with the legal basis, the canonical
+  structure, and defects found by dissecting real documents (8 contracts, 6 decrees, 6 SOPs and
+  policies, 5 SRS/SDD documents). Cross-cutting style rules are in [`references/`](references).
+- **Builder** ([`scripts/build_docx.py`](scripts/build_docx.py)) turns a markdown-like source into
+  Word. It is verified with Microsoft Word and LibreOffice renders.
+  - Layout profiles:
+    - `dokumen`: A4, Arial 11;
+    - `kontrak`;
+    - `keputusan`: F4, Bookman Old Style, following ANRI;
+    - `surat`.
+  - Numbered headings with an automatic table of contents.
+  - Running header with the document number and a classification label; "Page x of y" footer.
+  - Auto-numbered table and figure captions; column widths that never break words.
+  - Code blocks, note boxes, and images.
+  - Legal layout: hanging-indent articles, an initials box on every page, a stamp-duty box, and a
+    signature block that is never stranded on its own page.
+  - Syntax reference: [`references/format-naskah.md`](references/format-naskah.md).
+- **Linter** ([`scripts/lint.py`](scripts/lint.py)) accepts `.md` or `.docx`:
+
+| Check | Catches |
+|---|---|
+| `KATA` | 180+ spelling, style, and terminology rules: KBBI/EYD forms, nominalization, calques, pleonasms, un-italicized foreign terms, clock notation, stamp duty, currency format |
+| `SPEK` | duplicate or mixed requirement IDs, *akan* instead of *harus*, untestable words (*cepat*, *mudah*, *tidak pernah*), requirements without a modal verb |
+| `TERBILANG` | numbers that don't match their spelled-out words: `5.000.000 (lima ratus ribu)` |
+| `HARI` | weekday that doesn't match the date |
+| `PASAL` | skipped or duplicated article/paragraph numbers, references to articles that don't exist |
+| `ISTILAH` | defined terms written inconsistently |
+| `SK` | decree rules: *Menimbang* clauses, legal-hierarchy order of *Mengingat*, *diktum* sequence, effective-date clause |
+| `KONTRAK` | conflicting or missing dispute forum, governing law, uncapped penalties, undefined force majeure, Art. 1266 waived without Art. 1267 |
+| `ISIAN` | leftover placeholders |
+
+- **Learns from you.** When you correct the agent's wording, it adds the rule to
+  [`data/kustom.tsv`](data/kustom.tsv) or to the *Preferensi pengguna* section of `SKILL.md`. Each
+  rule is visible and can be deleted. Install with `--link` if you want learned rules to stay in
+  your clone.
+
+## Use the tools directly
+
+```bash
+python scripts/lint.py draft.md                 # or contract.docx
+python scripts/build_docx.py examples/sop-backup-core-banking.md --pdf
+python scripts/terbilang.py rp 150000000        # Rp150.000.000,00 (seratus lima puluh juta rupiah)
+python scripts/terbilang.py tanggal 2026-10-24  # Sabtu, tanggal 24 (dua puluh empat) bulan Oktober ...
 python tests/test_skill.py
 ```
 
-## Batasan
+## Repository layout
 
-- **Status yang bergerak:**
-  - UU Ketenagakerjaan baru (Putusan MK 168/PUU-XXI/2023);
-  - PP 33/2026 tentang PDP;
-  - ISO 9001:2026 yang masih dalam masa transisi;
-  - POJK 34/2025 untuk BPR, berlaku 18 Desember 2026.
-- **Belum terverifikasi:** status KBBI sebagian padanan istilah TI. Padanannya diambil dari PASTI Badan Bahasa.
-- **Hasil adalah draf.** Dokumen hukum perlu ditinjau advokat/notaris. Dokumen kepatuhan perlu dicocokkan dengan kebijakan internal dan regulator.
+```
+SKILL.md            entry point: router, workflow, universal rules, self-audit checklist
+jenis/              rules per document family (policy/SOP, specification, decree, contract, ...)
+references/         style guide, legal drafting, stamp duty/notary, naskah syntax
+templates/          29 templates
+data/               linter word lists (kata.tsv) and learned corrections (kustom.tsv)
+scripts/            build_docx.py, lint.py, terbilang.py
+examples/           filled SOP + before/after samples used in this README
+install.py          multi-agent installer
+tests/              python tests/test_skill.py
+```
+
+## Limitations
+
+- **Outputs are drafts.** Legal documents need review by an advocate or notary. Compliance documents
+  must match your internal policies and the regulator's latest rules.
+- **Some law is changing right now.** This includes the new Manpower Law (Constitutional Court
+  ruling 168/PUU-XXI/2023), PP 33/2026 on personal data protection, the ISO 9001:2026 transition,
+  and POJK 34/2025 for rural banks (from 18 December 2026). The skill flags these as items to verify.
+- **Building `.docx` needs Python with shell access.** Agents without a terminal can still use the
+  writing rules, but can't run the linter or the builder.
+- **Microsoft Word gives the most accurate final check.** LibreOffice previews can paginate slightly
+  differently. Fields such as the table of contents update when Word asks to update fields on open.

@@ -188,7 +188,7 @@ re:\bterdiri dari\b	terdiri atas	gaya	dipakai Badan Bahasa; sebagian ahli membol
 re:\b(?:user friendly|ramah pengguna|sebisa mungkin|jika memungkinkan|seoptimal mungkin)\b	nyatakan dengan angka/kondisi terukur	gaya	ISO/IEC/IEEE 29148 5.2.7
 #
 # --- ejaan teknis ---
-re:\bdi\s+(?:akses|input|proses|gunakan|lakukan|buat|kirim|simpan|hapus|ubah|tampilkan|setujui|update|upload|download|install)\b	imbuhan di- dirangkai: diakses, diproses	ejaan	di- pasif ditulis serangkai
+re:\bdi\s+(?:akses|input|proses|gunakan|lakukan|buat|kirim|simpan|hapus|ubah|tampilkan|setujui|update|upload|download|install|approve|cek|check|kirimkan|jalankan)\b	imbuhan di- dirangkai: diakses, diproses	ejaan	di- pasif ditulis serangkai
 kedepannya	ke depan	ejaan	kata depan dipisah
 autentifikasi	autentikasi	ejaan
 otentifikasi	autentikasi	ejaan
@@ -196,8 +196,9 @@ re:\b(?:meng|meny|me)(?:update|generate|upload|download|install|review|input|del
 re:\b(?:non\s+fungsional|non-fungsional)\b	nonfungsional	ejaan	bentuk terikat serangkai
 re:\bantar\s+muka\b	antarmuka	ejaan
 re:\bmulti\s+(?:pengguna|platform)\b	multipengguna / multiplatform	ejaan
-re:(?<!pukul )(?<![\d:])\b(?:[01]?\d|2[0-3]):[0-5]\d\s*(?:WIB|WITA|WIT)\b	pukul 09.00 WIB (titik)	ejaan	EYD V tanda titik #7
-re:\bpukul\s+(?:[01]?\d|2[0-3]):[0-5]\d\b	pukul 09.00 (titik)	ejaan	EYD V tanda titik #7
+re:(?<!pukul )(?<![\d:])\b(?:[01]?\d|2[0-3]):[0-5]\d\s*(?:WIB|WITA|WIT)\b	pukul HH.MM WIB (pemisah titik, mis. pukul 23.00 WIB)	ejaan	EYD V tanda titik #7
+re:\bpukul\s+(?:[01]?\d|2[0-3]):[0-5]\d\b	pukul HH.MM (pemisah titik, mis. pukul 23.00)	ejaan	EYD V tanda titik #7
 #
 # --- istilah asing tanpa cetak miring (INFO; ikuti gaya rumah bila berbeda) ---
 re:(?<![*\w`])(?:backup|restore|download|upload|update|upgrade|password|username|login|logout|website|software|hardware|deploy|deployment|troubleshooting|stakeholder|checklist|deadline|timeline|dashboard|setting|maintenance|downtime|rollback|snapshot|failover|firewall|endpoint|payload|cache|user)(?![*\w`])	padanan Indonesia (lihat gaya-formal.md §5) atau cetak miring *...*	gaya	istilah asing
+re:\bjam\s+(?:[01]?\d|2[0-3])[.:][0-5]\d\b	pukul HH.MM	ejaan	titik waktu memakai "pukul"; "jam" untuk durasi

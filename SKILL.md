@@ -11,6 +11,9 @@ description: >
   Use when the user asks to write, rewrite, polish, review, or format any formal Indonesian document or
   narrative (technical documentation, banking/ISO procedures, specifications, official letters, contracts),
   including checking an existing .docx.
+compatibility: >
+  Any Agent Skills client (Claude Code, Codex, Antigravity, OpenCode, Cursor, Copilot, ZCode, Kiro, etc.).
+  Needs Python 3.9+ with python-docx and shell access to run scripts/; LibreOffice optional for PDF preview.
 ---
 
 # Copywriting Formal Indonesia → Word
@@ -170,7 +173,7 @@ Setiap aturan baru terlihat dan dapat dihapus.
 
 ### Preferensi pengguna
 
-<!-- Claude menambahkan preferensi di sini, satu baris per preferensi, dengan tanggal. -->
+<!-- Agent menambahkan preferensi di sini, satu baris per preferensi, dengan tanggal. -->
 
 ## Jebakan
 
