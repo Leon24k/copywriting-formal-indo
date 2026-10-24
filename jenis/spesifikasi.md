@@ -52,12 +52,12 @@ Pemerintah (SPBE):
 2. Arsitektur: konteks, kontainer, komponen; keputusan teknis `KT-001` beserta alasannya
 3. Tumpukan Teknologi dan Lingkungan (pengembangan, uji, produksi)
 4. Model Data: ERD, kamus data, migrasi
-5. Antarmuka dan Integrasi: spesifikasi API (*endpoint*, metode, permintaan/respons, kode galat, autentikasi)
+5. Antarmuka dan Integrasi: spesifikasi API (*endpoint*, metode, permintaan/respons, kode kesalahan, autentikasi)
 6. Desain Keamanan: autentikasi, otorisasi, enkripsi, log audit
-7. Penanganan Galat dan Log
+7. Penanganan Kesalahan dan Log
 8. Kinerja dan Kapasitas
 9. Penerapan (*Deployment*) dan Topologi
-10. Rekam Cadang dan Pemulihan (RPO/RTO): rujuk prosedur backup–restore
+10. *Backup* dan *Restore* (RPO/RTO): rujuk prosedur backup–restore
 11. Pemantauan
 12. Rencana Migrasi dan Pengembalian (*Rollback*)
 13. Keterlacakan ke KF/KNF
@@ -116,7 +116,7 @@ Skenario: Pengguna menyimpan formulir yang valid
 Tulis kriteria di blok kode supaya rata kiri dan tidak diperiksa lint.
 
 **API** di TSD, satu tabel per *endpoint*:
-Metode dan jalur | Deskripsi | Autentikasi | Parameter | Contoh permintaan (blok kode) | Contoh respons | Kode galat (tabel Kode | Arti | Tindakan klien).
+Metode dan jalur | Deskripsi | Autentikasi | Parameter | Contoh permintaan (blok kode) | Contoh respons | Kode kesalahan (tabel Kode | Arti | Tindakan klien).
 
 ## Cacat yang ditemukan pada SKPL/DPPL nyata
 

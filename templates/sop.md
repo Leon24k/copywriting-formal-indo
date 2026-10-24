@@ -64,9 +64,9 @@ Rekaman | Pemilik | Lokasi | Retensi
 [Nama rekaman] | [Peran] | [Lokasi] | [Masa]
 :::
 #. Indikator Kinerja
-1. [mis. 100% (seratus persen) permintaan diselesaikan paling lama 2 (dua) hari kerja].
+1. [mis. 100% (seratus persen) permintaan diselesaikan paling lama 2 hari kerja].
 #. Kaji Ulang
-Prosedur ini dikaji ulang paling sedikit 1 (satu) kali dalam 1 (satu) tahun atau sewaktu-waktu apabila terdapat perubahan proses, organisasi, atau ketentuan.
+Prosedur ini dikaji ulang paling sedikit 1 kali dalam 1 tahun atau sewaktu-waktu apabila terdapat perubahan proses, organisasi, atau ketentuan.
 #- Lampiran
 1. [Diagram alir].
 2. [Formulir].

@@ -81,21 +81,21 @@ Content-Type: application/json
 ```
 ::: tabel 2,4,6
 Kode | Arti | Tindakan Klien
-400 | permintaan tidak valid | memperbaiki parameter sesuai pesan galat
+400 | permintaan tidak valid | memperbaiki parameter sesuai pesan kesalahan
 401 | tidak terautentikasi | memperbarui token
 :::
 #. Desain Keamanan
 1. Autentikasi dan otorisasi: [..].
 2. Enkripsi data saat transit dan saat disimpan: [..].
 3. Log audit: [peristiwa yang dicatat dan retensinya].
-#. Penanganan Galat dan Log
-[Format log, tingkat log, penanganan galat terpusat.]
+#. Penanganan Kesalahan dan Log
+[Format log, tingkat log, penanganan kesalahan terpusat.]
 #. Kinerja dan Kapasitas
 [Asumsi beban, hasil perhitungan kapasitas, rencana uji beban terhadap KNF.]
 #. Penerapan (*Deployment*)
 [Topologi, alur rilis, strategi penerapan.]
-#. Rekam Cadang dan Pemulihan
-Rekam cadang dan pemulihan mengikuti [SOP-TI-.. Prosedur Rekam Cadang dan Pemulihan Data] dengan RPO [..] dan RTO [..].
+#. *Backup* dan *Restore*
+*Backup* dan *restore* mengikuti [SOP-TI-.. Prosedur Backup dan Restore Data] dengan RPO [..] dan RTO [..].
 #. Pemantauan
 [Metrik, ambang peringatan, penerima eskalasi.]
 #. Migrasi dan Pengembalian (*Rollback*)

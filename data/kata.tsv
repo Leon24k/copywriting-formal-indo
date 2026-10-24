@@ -173,7 +173,7 @@ re:\b(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\s+\(\d+\)	
 re:\bdalam rangka\b	(sering mubazir; hapus atau "untuk")	gaya	
 sekertaris	sekretaris	ejaan	
 # --- gaya formal umum (references/gaya-formal.md; kategori gaya = INFO) ---
-re:\b(?:melakukan|dilakukan(?:nya)?)\s+(?:pe\w+an|ke\w+an|\w+asi|update|backup|instalasi|analisa|analisis)\b	verba langsung: memeriksa, mencadangkan, diuji	gaya	nominalisasi bertele-tele
+re:\b(?:melakukan|dilakukan(?:nya)?)\s+(?:pe\w+an|ke\w+an|\w+asi|update|backup|instalasi|analisa|analisis)\b	verba langsung: memeriksa, menjalankan *backup*, diuji	gaya	nominalisasi bertele-tele
 re:\bmemainkan peran\b	berperan	gaya	kalke "play a role"
 re:\bmengambil tempat\b	berlangsung / diadakan	gaya	kalke "take place"
 re:\bdisebabkan karena\b	disebabkan oleh / karena	gaya	pleonasme
@@ -200,5 +200,6 @@ re:(?<!pukul )(?<![\d:])\b(?:[01]?\d|2[0-3]):[0-5]\d\s*(?:WIB|WITA|WIT)\b	pukul 
 re:\bpukul\s+(?:[01]?\d|2[0-3]):[0-5]\d\b	pukul HH.MM (pemisah titik, mis. pukul 23.00)	ejaan	EYD V tanda titik #7
 #
 # --- istilah asing tanpa cetak miring (INFO; ikuti gaya rumah bila berbeda) ---
-re:(?<![*\w`])(?:backup|restore|download|upload|update|upgrade|password|username|login|logout|website|software|hardware|deploy|deployment|troubleshooting|stakeholder|checklist|deadline|timeline|dashboard|setting|maintenance|downtime|rollback|snapshot|failover|firewall|endpoint|payload|cache|user)(?![*\w`])	padanan Indonesia (lihat gaya-formal.md §5) atau cetak miring *...*	gaya	istilah asing
+re:(?<![*\w`])(?:backup|restore|download|upload|update|upgrade|password|username|login|logout|website|software|hardware|deploy|deployment|troubleshooting|stakeholder|checklist|deadline|timeline|dashboard|setting|maintenance|downtime|rollback|snapshot|failover|firewall|endpoint|payload|cache|user)(?![*\w`])	cetak miring *...* (EYD), atau padanan yang lazim (gaya-formal.md §5)	gaya	istilah asing
 re:\bjam\s+(?:[01]?\d|2[0-3])[.:][0-5]\d\b	pukul HH.MM	ejaan	titik waktu memakai "pukul"; "jam" untuk durasi
+re:\b(?:rekam cadang|pulih cadang|peladen|tembolok|pangkalan data|penyeimbang beban|tembok api|penggelaran|pos-el)\b	istilah yang lazim dipakai praktisi: *backup*, *restore*, *server*, *cache*, basis data, *load balancer*, *firewall*, *deployment*, *email*	gaya	padanan purist terasa kaku; abaikan bila gaya rumah memakainya

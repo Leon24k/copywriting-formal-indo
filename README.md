@@ -20,21 +20,28 @@ specifications, official decrees, and contracts. It ships the rules, the templat
 
 ## Why
 
-AI agents write Indonesian that reads fine in chat but fails in a bank audit, a government office,
-or a contract review. They split words that must be joined ("di lakukan"), translate English word
-for word ("melakukan pengecekan"), use the wrong time notation, write requirements that can't be
-tested, and cite regulations that were revoked months ago. This skill gives the agent the rules,
-**checks its output with a linter**, and formats the result to Indonesian documentation standards.
+Ask an AI agent for an SOP in Indonesian and you usually get one of two things. Either it reads
+like a chat message ("di lakukan", "melakukan pengecekan", "jam 23:00"), or it overcorrects into
+dictionary Indonesian nobody at a bank actually writes ("rekam cadang", "peladen", "tembolok").
+Both get sent back in review.
+
+This skill aims for the middle: **formal, not stiff**. It writes the way a senior IT or legal
+practitioner in Indonesia writes. Grammar, spelling, and notation follow EYD V. The terms your
+readers already use (*backup*, *server*, *deploy*) stay in, italicized. Requirements get testable,
+regulations stay current, and **a linter checks the output** before it becomes a `.docx`.
 
 ### Before and after
 
-| Typical draft (normal diction) | With `copywriting-formal-indo` | What changed |
+| Typical draft | With `copywriting-formal-indo` | What changed |
 |---|---|---|
-| Backup database core banking **di lakukan** setiap hari **jam 23:00 WIB**. | Rekam cadang (*backup*) basis data *core banking* dijalankan setiap hari **pukul 23.00 WIB**. | passive prefix *di-* is joined to the verb; EYD V writes clock times as *pukul* + dot; standard term (OJK uses *rekam cadang*); foreign words in italics |
-| Apabila backup gagal maka operator **akan melakukan pengecekan** dan backup ulang **secepatnya**. | Apabila rekam cadang gagal, Operator Pusat Data **harus** menjalankan ulang *job* paling banyak 1 (satu) kali dan, jika tetap gagal, mengeskalasi ke Kepala Bagian Infrastruktur **paling lambat 1 (satu) jam**. | named actor; obligation as *harus*; direct verb instead of nominalization; measurable deadline instead of "as soon as possible" |
-| Data backup di simpan di server DRC **dimana** retensinya **adalah merupakan** 30 hari. | Salinan rekam cadang disimpan di DRC dengan masa retensi 30 hari. | no *dimana* as a relative pronoun; no pleonasm |
-| KF-01 \| Sistem **akan** menampilkan saldo dengan **cepat** dan **user friendly**. | KF-001 \| Sistem **harus** menampilkan saldo **paling lama 2 detik** setelah pengguna memilih menu Saldo. | requirements use *harus* (BSN), are measurable (ISO/IEC/IEEE 29148), and have fixed-width IDs |
-| **Kepada Yth.** Bapak Direktur, ... perjanjian yang sudah **di tanda tangani** dan **bermaterai Rp 6.000,-**. | **Yth.** Direktur Utama, ... perjanjian yang telah **ditandatangani** dan **bermeterai Rp10.000**. | official letter form; KBBI spelling; current stamp duty (UU 10/2020) |
+| Backup database core banking **di lakukan** setiap hari **jam 23:00 WIB**. | *Backup* basis data *core banking* berjalan otomatis setiap hari **pukul 23.00 WIB**. | *di-* joined to the verb; clock time written *pukul* + dot; English terms kept, in italics |
+| Apabila backup gagal maka operator **akan melakukan pengecekan** dan backup ulang **secepatnya**. | Jika *backup* gagal, operator **harus memeriksa** penyebabnya dan menjalankan ulang *backup* **paling lambat 1 jam** setelah notifikasi kegagalan diterima. | a plain verb instead of *melakukan pengecekan*; *harus* for an obligation; a real deadline instead of "ASAP" |
+| Data backup **di simpan** di server DRC **dimana** retensinya **adalah merupakan** 30 hari. | Data *backup* disimpan di server DRC dengan masa retensi 30 hari. | no *dimana* as a connector; no doubled *adalah merupakan* |
+| KF-01 \| Sistem **akan** menampilkan saldo dengan **cepat** dan **user friendly**. | KF-001 \| Sistem **harus** menampilkan saldo **paling lama 2 detik** setelah pengguna membuka menu Saldo. | requirements say *harus*, not *akan*, and can be tested; fixed-width IDs |
+| **Kepada Yth.** Bapak Direktur, bersama ini kami kirimkan perjanjian yang sudah **di tanda tangani** dan **bermaterai Rp 6.000,-**. | **Yth.** Direktur Utama, bersama ini kami kirimkan perjanjian yang telah **ditandatangani** dan **bermeterai Rp10.000**. | standard letter salutation; correct spelling; current stamp duty |
+
+It fixes what's wrong and leaves what's normal alone. If your team writes *rekam cadang* because
+OJK does, tell the agent once and it remembers (see *Learns from you* below).
 
 The linter finds **27 issues** in the draft above. The revised version is clean. Both files are in
 [`examples/`](examples) and are covered by the test suite.

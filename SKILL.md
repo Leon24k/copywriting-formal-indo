@@ -113,9 +113,10 @@ Jenis yang tidak ada di tabel: pakai struktur terdekat dan kaidah universal.
    - tanpa "di mana"/"yang mana" sebagai kata penghubung.
 2. **Konsistensi istilah.** Satu konsep satu istilah, ditulis sama di seluruh dokumen, termasuk
    label pihak, nama sistem, dan nama peran.
-3. **Istilah asing**:
-   - pakai padanan Indonesia yang lazim;
-   - bila istilah asing tetap dipakai, cetak *miring*, jelaskan pada kemunculan pertama, dan masukkan ke daftar istilah;
+3. **Istilah asing — baku, bukan kaku**:
+   - pakai istilah yang dipakai sehari-hari oleh pembaca (*backup*, *server*, *deploy*), dicetak *miring*;
+   - padanan Indonesia hanya bila lazim (pengguna, kata sandi, unduh, berkas); jangan memaksakan padanan purist (rekam cadang, peladen, surel, galat, tembolok);
+   - singkatan dan istilah yang mungkin asing bagi pembaca dijelaskan pada kemunculan pertama dan dimasukkan ke daftar istilah;
    - nama produk, merek, perintah, dan nama berkas **tidak** dimiringkan; kode memakai `` `kode` ``.
 4. **Singkatan**: kepanjangan pada kemunculan pertama, lalu singkatan konsisten; cantumkan di tabel definisi.
 5. **Kata modal normatif** (`references/gaya-formal.md` §3):
@@ -127,6 +128,7 @@ Jenis yang tidak ada di tabel: pakai struktur terdekat dan kaidah universal.
    - satuan baku: `10 GB`, `99,9%`, desimal koma, ribuan titik;
    - waktu `pukul 09.00 WIB`;
    - dokumen hukum: angka + huruf, `30 (tiga puluh) hari`.
+   - SOP, spesifikasi, dan dokumen teknis: angka saja (`1 jam`, `30 hari`). Angka + huruf di sana terasa seperti kontrak.
 7. **Rujukan internal memakai nomor** ("Bagian 6.1", "Tabel 2", "Pasal 5 ayat (2)"), bukan "di atas"/"tersebut".
 8. **Satu sumber kebenaran.** Angka jadwal/SLA/frekuensi ditulis di satu tabel; bagian lain merujuk ke sana.
 9. **Jangan mengarang regulasi/standar.**
@@ -141,7 +143,7 @@ Jenis yang tidak ada di tabel: pakai struktur terdekat dan kaidah universal.
    - tidak ada "melakukan pe-an" yang bisa jadi verba;
    - tidak ada pasif tanpa pelaku untuk langkah wajib;
    - tidak ada kalimat >35 kata yang bisa dipecah.
-3. ☐ Istilah, label, dan singkatan konsisten; istilah asing dimiringkan dan didefinisikan.
+3. ☐ Istilah, label, dan singkatan konsisten; istilah asing dimiringkan; tidak ada padanan yang terasa dipaksakan.
 4. ☐ Penomoran judul, tabel, dan gambar berurutan; semua rujukan "Tabel n/Bagian n/Pasal n" benar.
 5. ☐ Angka, frekuensi, dan tenggat tidak saling bertentangan antarbagian.
 6. ☐ Dokumen teknis/korporat:

@@ -88,55 +88,64 @@ pemeliharaan terjadwal."
 
 ## 5. Istilah teknis dan bahasa asing
 
+Prinsip: **baku, bukan kaku.** Tulis seperti praktisi TI senior di bank menulis SOP, bukan seperti
+kamus. Pembaca harus langsung paham tanpa menerjemahkan balik ke bahasa Inggris.
+
 Aturan:
-1. Pakai padanan Indonesia bila lazim.
-2. Bila padanan resmi jarang dipakai industri, pakai istilah asing *miring* dan jelaskan di
-   daftar istilah. Pada kemunculan pertama, tulis padanan lalu istilah asing dalam kurung:
-   "rekam cadang (*backup*)".
-3. **Tidak dimiringkan**:
+1. Pakai istilah yang **dipakai sehari-hari oleh pembaca dokumen**. Istilah asing yang sudah umum
+   di industri (*backup*, *restore*, *server*, *deploy*, *dashboard*) tetap dipakai, dicetak
+   *miring* sesuai EYD.
+2. Pakai padanan Indonesia hanya bila padanan itu memang lazim dan tidak terasa dipaksakan:
+   pengguna, kata sandi, unduh, unggah, berkas, tautan, jaringan, pemantauan, pembaruan, basis data.
+3. **Jangan memaksakan padanan purist** yang jarang dipakai praktisi: rekam cadang, peladen, surel,
+   penyeimbang beban, tembolok, galat, pangkalan data, tembok api, penggelaran, gugus. Pengecualian:
+   gaya rumah pembaca memang memakainya, atau dokumen mengutip istilah regulasi secara langsung.
+4. Pola "padanan (*istilah asing*)" hanya untuk pembaca nonteknis (mis. kebijakan untuk Direksi).
+   Jangan dipakai berulang di dokumen teknis.
+5. **Tidak dimiringkan**:
    - nama diri, produk, merek (PostgreSQL, Kubernetes, Microsoft Word);
    - singkatan (API, DRC);
    - kode, perintah, nama berkas, yang ditulis `` `kode` ``.
-4. Satu istilah dipakai konsisten. Jangan berganti antara pengguna, *user*, dan pemakai.
-5. Judul bagian berbahasa Indonesia: "Kebutuhan Nonfungsional", bukan "Non Functional Requirement".
+6. Satu istilah dipakai konsisten. Jangan berganti antara pengguna, *user*, dan pemakai.
+7. Judul bagian berbahasa Indonesia bila padanannya wajar: "Kebutuhan Nonfungsional", bukan
+   "Non Functional Requirement".
 
-| Asing | Padanan resmi (PASTI) | Anjuran dalam dokumen |
+| Asing | Tulis dalam dokumen | Hindari (terasa kaku) |
 |---|---|---|
-| backup / restore | rekam cadang / pulih cadang | rekam cadang (istilah OJK), cadangan, mencadangkan / pemulihan, memulihkan |
-| recovery; disaster recovery | pemulihan; pemulihan bencana | sama |
-| server | server (istilah TI resmi); "peladen" ada, jarang dipakai | server (tegak) |
-| client | klien | klien |
-| database | pangkalan data | basis data (lazim) atau pangkalan data. Pilih satu |
-| download / upload | unduh / unggah | sama |
-| link | tautan | tautan |
-| update / upgrade | pemutakhiran | pembaruan, memperbarui / peningkatan versi |
-| user, username, password | pengguna, nama pengguna, kata sandi | sama |
-| login / logout | log masuk / log keluar | masuk / keluar |
-| file / folder / directory | berkas / folder / direktori | sama |
-| email | pos-el, surel | surel |
-| website / homepage / browser | situs web / laman / peramban | sama |
-| software / hardware / firmware | perangkat lunak / keras / tegar | sama |
-| network / bandwidth | jaringan / lebar pita | sama |
-| deploy, deployment | — | penerapan / penggelaran (*deployment*) |
-| release / patch / bug | — / — / kutu | rilis / *patch* / *bug* (miring) |
-| error | galat | galat, kesalahan |
-| troubleshooting | — | pemecahan masalah |
-| requirement | syarat | kebutuhan (tradisi SKPL) atau persyaratan. Pilih satu |
-| stakeholder / review / checklist | pemangku kepentingan / telaah, reviu / daftar periksa | sama; reviu atau tinjauan |
-| timeline / deadline / scope | lini masa / tenggat / lingkup | jadwal / tenggat / ruang lingkup |
-| use case / acceptance test | — / uji penerimaan | kasus penggunaan (*use case*) / uji penerimaan |
-| encryption / firewall | enkripsi / tembok api | enkripsi / *firewall* (miring) |
-| cloud computing / storage | komputasi awan / penyimpan | komputasi awan / penyimpanan |
-| scheduler / job | penjadwal / kerja | penjadwal / tugas terjadwal (*job*) |
-| interface / dashboard / template | antarmuka / — / templat | antarmuka / dasbor / templat |
-| input / output / default / setting | masukan / keluaran / bawaan / — | sama; pengaturan |
-| install / monitoring / maintenance | instalasi / pemantauan / — | memasang / pemantauan / pemeliharaan |
-| downtime / rollback / snapshot | waktu henti / — / — | waktu henti / pengembalian (*rollback*) / *snapshot* |
-| replication / cluster / failover | replikasi / gugus / — | replikasi / klaster / *failover* |
-| load balancer | — | penyeimbang beban (*load balancer*) |
-| API / endpoint / payload / token | antarmuka pemrograman aplikasi / alamat ujung / muatan / token | API (eja pada kemunculan pertama) / *endpoint* / muatan (*payload*) / token |
-| cache / query | tembolok / kueri | tembolok (*cache*) / kueri |
-| data center | pusat data | Pusat Data |
+| backup / restore | *backup*, *restore*; verba: menjalankan *backup*, memulihkan data | rekam cadang, pulih cadang |
+| recovery; disaster recovery | pemulihan; pemulihan bencana (*disaster recovery*) | — |
+| server / client | *server* atau server (tegak, sudah lazim) / klien | peladen |
+| database | basis data atau *database*. Pilih satu | pangkalan data |
+| download / upload | unduh / unggah | — |
+| link | tautan | — |
+| update / upgrade | pembaruan, memperbarui / *upgrade*, peningkatan versi | pemutakhiran |
+| user, username, password | pengguna, nama pengguna, kata sandi | — |
+| login / logout | *login* / *logout*, atau masuk / keluar | log masuk, log keluar |
+| file / folder / directory | berkas / folder / direktori | — |
+| email | *email* atau surat elektronik | pos-el, surel (kecuali gaya rumah) |
+| website / browser | situs web / *browser* | peramban |
+| software / hardware | perangkat lunak / perangkat keras | — |
+| network / bandwidth | jaringan / *bandwidth* | lebar pita |
+| deploy, deployment | *deploy*, *deployment*, penerapan | penggelaran |
+| release / patch / bug | rilis / *patch* / *bug* | kutu |
+| error | kesalahan, *error* | galat |
+| troubleshooting | *troubleshooting*, pemecahan masalah | — |
+| requirement | kebutuhan (tradisi SKPL) atau persyaratan. Pilih satu | — |
+| stakeholder / review / checklist | pemangku kepentingan / tinjauan, *review* / daftar periksa, *checklist* | telaah |
+| timeline / deadline / scope | jadwal / tenggat / ruang lingkup | lini masa |
+| use case / UAT | *use case* / uji penerimaan pengguna (UAT) | — |
+| encryption / firewall | enkripsi / *firewall* | tembok api |
+| cloud / storage | *cloud*, komputasi awan / *storage*, penyimpanan | penyimpan |
+| scheduler / job | *scheduler* / *job* | penjadwal, kerja |
+| interface / dashboard / template | antarmuka / *dashboard* / templat | dasbor (boleh, belum umum) |
+| input / output / default / setting | masukan / keluaran / bawaan, *default* / pengaturan | — |
+| install / monitoring / maintenance | memasang, instalasi / pemantauan / pemeliharaan | — |
+| downtime / rollback / snapshot | *downtime* / *rollback* / *snapshot* | waktu henti (boleh, kurang umum) |
+| replication / cluster / failover | replikasi / *cluster* / *failover* | gugus |
+| load balancer | *load balancer* | penyeimbang beban |
+| API / endpoint / payload / token | API / *endpoint* / *payload* / token | alamat ujung, muatan |
+| cache / query | *cache* / *query*, kueri | tembolok |
+| data center | Pusat Data, *data center* | — |
 
 **Gaya rumah menang.** Bila pengguna memakai "*backup*" secara konsisten, ikuti dan catat di
 Preferensi pengguna (SKILL.md). Lint hanya memberi INFO untuk istilah ini.

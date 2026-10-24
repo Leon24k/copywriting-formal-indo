@@ -60,7 +60,7 @@ Aplikasi/Layanan | MTD | RTO | RPO | Ketergantungan
 :::
 ::: tabel 2.5,5,4
 Skenario | Contoh | Strategi Pemulihan
-Minor | [gangguan satu peladen] | [..]
+Minor | [gangguan satu server] | [..]
 Mayor | [gangguan sebagian Pusat Data] | [..]
 Katastrofik | [Pusat Data tidak dapat digunakan] | pengalihan operasional ke DRC
 :::
@@ -77,14 +77,14 @@ No. | Langkah | Pelaksana | Keluaran/Rekaman
 [..]
 #. Komunikasi dan Pelaporan
 1. Pohon panggilan dan saluran komunikasi alternatif tercantum dalam Lampiran.
-2. Insiden TI signifikan dilaporkan kepada OJK dalam bentuk notifikasi awal paling lambat 24 (dua puluh empat) jam dan laporan paling lambat 5 (lima) hari kerja.
-3. Kegagalan pelindungan data pribadi diberitahukan paling lambat 3 × 24 (tiga kali dua puluh empat) jam sesuai dengan Undang-Undang Nomor 27 Tahun 2022.
+2. Insiden TI signifikan dilaporkan kepada OJK dalam bentuk notifikasi awal paling lambat 24 jam dan laporan paling lambat 5 hari kerja.
+3. Kegagalan pelindungan data pribadi diberitahukan paling lambat 3 × 24 jam sesuai dengan Undang-Undang Nomor 27 Tahun 2022.
 #. Uji Coba
-1. Rencana ini diuji coba paling sedikit 1 (satu) kali dalam 1 (satu) tahun terhadap seluruh aplikasi dan infrastruktur kritikal dengan melibatkan pengguna.
+1. Rencana ini diuji coba paling sedikit 1 kali dalam 1 tahun terhadap seluruh aplikasi dan infrastruktur kritikal dengan melibatkan pengguna.
 2. Hasil uji coba dilaporkan kepada Direksi, memuat ketercapaian tujuan, selisih antara rencana dan hasil, serta tindakan perbaikan.
 3. Uji coba yang gagal wajib dianalisis akar masalahnya dan diuji ulang.
 #. Pemeliharaan dan Distribusi
-1. Rencana ini dikaji ulang paling sedikit 1 (satu) kali dalam 1 (satu) tahun dan diperbarui setelah perubahan sistem, personel kunci, atau penyedia jasa.
+1. Rencana ini dikaji ulang paling sedikit 1 kali dalam 1 tahun dan diperbarui setelah perubahan sistem, personel kunci, atau penyedia jasa.
 2. Salinan Rencana ini disimpan di lokasi alternatif (DRC).
 #- Lampiran
 1. Pohon panggilan dan daftar kontak.

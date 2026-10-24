@@ -14,9 +14,9 @@ Riset per 24 Oktober 2026.
 | Instrumen | Status | Inti untuk dokumentasi |
 |---|---|---|
 | **POJK 11/POJK.03/2022**, Penyelenggaraan TI oleh Bank Umum | berlaku | Lihat rincian di bawah tabel |
-| **PADK OJK 1/2026** (berlaku 1 Maret 2026) | berlaku; **mencabut SEOJK 21/SEOJK.03/2017** | Lampiran I adalah pedoman penyelenggaraan TI: hierarki dokumen, operasional pusat data, rekam cadang, DRP |
+| **PADK OJK 1/2026** (berlaku 1 Maret 2026) | berlaku; **mencabut SEOJK 21/SEOJK.03/2017** | Lampiran I adalah pedoman penyelenggaraan TI: hierarki dokumen, operasional pusat data, *backup* (OJK: "rekam cadang"), DRP |
 | **SEOJK 29/SEOJK.03/2022**, Ketahanan dan Keamanan Siber Bank Umum | berlaku | Rencana penanggulangan dan pemulihan insiden siber selaras dengan BCP/DRP; backup berdasarkan BIA; *cloud* wajib punya DRC terpisah secara geografis dengan RPO/RTO terdokumentasi |
-| **BPR/BPRS** | POJK 75/2016 berlaku s.d. 18 Desember 2026, lalu diganti **POJK 34/2025** jo. PADK 43/2025 | Rekam cadang **setiap akhir hari**; uji DRP 2 tahun sekali (BPR layanan digital) atau 3 tahun sekali (BPR lain); DRC wajib bila modal inti ≥ Rp50 miliar atau ada layanan digital |
+| **BPR/BPRS** | POJK 75/2016 berlaku s.d. 18 Desember 2026, lalu diganti **POJK 34/2025** jo. PADK 43/2025 | *Backup* **setiap akhir hari**; uji DRP 2 tahun sekali (BPR layanan digital) atau 3 tahun sekali (BPR lain); DRC wajib bila modal inti ≥ Rp50 miliar atau ada layanan digital |
 | **PBI 2/2024** jo. PADG 24/2024 (penyelenggara di bawah BI) | berlaku | Rencana pemulihan dengan "sasaran waktu pemulihan" dan "sasaran titik pemulihan" (RTO/RPO), tim tanggap insiden siber, notifikasi awal **1 jam** |
 | **UU 27/2022 (PDP)** | berlaku; PP 33/2026 dilaporkan berlaku 16 Januari 2027 (**cek**) | Retensi diungkapkan; pemusnahan sesuai jadwal retensi; notifikasi kegagalan pelindungan **3 × 24 jam** |
 | **UU 8/1997** Dokumen Perusahaan, Pasal 11 | berlaku | Catatan keuangan disimpan **10 tahun** |
@@ -30,7 +30,7 @@ Rincian POJK 11/POJK.03/2022:
 - Pusat Data dan DRC berlokasi di Indonesia (Pasal 35, 37).
 - Insiden TI signifikan: notifikasi **24 jam**, laporan **5 hari kerja** (Pasal 60).
 
-**Jangan mengutip SEOJK 21/2017 untuk dokumen yang berlaku setelah 1 Maret 2026.** Ini galat yang
+**Jangan mengutip SEOJK 21/2017 untuk dokumen yang berlaku setelah 1 Maret 2026.** Ini kesalahan yang
 paling sering ditemukan di dokumen bank.
 
 Definisi baku dari PADK 1/2026 (boleh dikutip):
@@ -44,9 +44,9 @@ Definisi baku dari PADK 1/2026 (boleh dikutip):
   adanya gangguan dan/atau bencana.
 
 Leksikon OJK yang dianjurkan:
-- *rekam cadang (backup)*, Pusat Data, Pusat Pemulihan Bencana (DRC);
+- *backup* dan *restore*, Pusat Data, Pusat Pemulihan Bencana (DRC);
 - analisis dampak bisnis (BIA), kaji ulang, penginian, uji coba;
-- "paling sedikit 1 (satu) kali dalam 1 (satu) tahun".
+- "paling sedikit 1 (satu) kali dalam 1 (satu) tahun" (gaya kebijakan; di SOP cukup "paling sedikit 1 kali setahun").
 
 ## ISO: yang diharapkan auditor
 
@@ -164,7 +164,7 @@ Kalimat kebijakan bersifat normatif: wajib, harus, dilarang, dapat (lihat `refer
 3. Titik keputusan ditulis sebagai pertanyaan dengan cabang eksplisit:
    "Apakah job berhasil dan *checksum* valid? Ya → langkah 5; Tidak → langkah 4."
 4. Langkah wajib ditulis "wajib"/"harus". **Jangan pakai "dapat" untuk langkah wajib**; "dapat" berarti boleh tidak dilakukan.
-5. Batas waktu ditulis konkret: "paling lambat 1 (satu) jam", "sebelum pukul 05.00 WIB".
+5. Batas waktu ditulis konkret: "paling lambat 1 jam", "sebelum pukul 05.00 WIB".
 6. Jangan menomori "Mulai"/"Selesai" sebagai langkah.
 7. Perintah dan nama berkas ditulis dalam blok kode atau `` `kode` ``.
 8. Frekuensi di satu tempat (matriks jadwal); bagian lain merujuk ke sana. Ini mencegah
@@ -177,7 +177,7 @@ Contoh tabel langkah:
 No. | Langkah | Pelaksana | Keluaran/Rekaman
 1. | Memeriksa status job backup pada konsol sesuai Matriks Jadwal Backup. | Operator Pusat Data | Daftar Periksa Operasional Harian
 2. | Apakah job berhasil dan *checksum* valid?<br>Ya → langkah 4; Tidak → langkah 3. | Operator Pusat Data | –
-3. | Menjalankan ulang job paling banyak 1 (satu) kali; jika tetap gagal, membuat tiket insiden dan mengeskalasi ke Supervisor Infrastruktur paling lambat 1 (satu) jam. | Operator / Supervisor | Tiket Insiden
+3. | Menjalankan ulang job paling banyak 1 kali; jika tetap gagal, membuat tiket insiden dan mengeskalasi ke Supervisor Infrastruktur paling lambat 1 jam. | Operator / Supervisor | Tiket Insiden
 4. | Mencatat hasil seluruh job pada Log Backup Harian. | Operator Pusat Data | Log Backup Harian
 :::
 ```

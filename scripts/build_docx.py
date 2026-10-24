@@ -410,7 +410,7 @@ class Penulis:
             p = awal if i == 0 else self._sisip_setelah(sebelumnya)
             p.paragraph_format.left_indent = Cm(0.6 * (lv - 1))
             p.paragraph_format.space_after = Pt(2)
-            p.add_run(t)
+            self.runs(p, t)
             sebelumnya = p
         el = OxmlElement("w:fldChar")
         el.set(qn("w:fldCharType"), "end")

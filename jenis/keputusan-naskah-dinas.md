@@ -128,7 +128,7 @@ Template:
     - **setiap lampiran ditutup tanda tangan pejabat** (butir 197);
     - nomor halaman melanjutkan batang tubuh.
 
-## Galat yang sering ditemukan di SK nyata
+## Kesalahan yang sering ditemukan di SK nyata
 
 Dari pembedahan 6 SK: provinsi, kabupaten, KPU, UIN, BUMN, yayasan.
 
