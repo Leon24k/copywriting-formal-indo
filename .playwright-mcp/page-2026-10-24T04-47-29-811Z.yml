@@ -1,0 +1,457 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - generic: 
+        - link [ref=e7] [cursor=pointer]:
+          - /url: https://putusan3.mahkamahagung.go.id/beranda.html
+          - img "Mahkamah Agung Logo" [ref=e8]
+        - navigation [ref=e9]:
+          - list [ref=e10]:
+            - listitem [ref=e11]:
+              - link "Beranda" [ref=e12] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/beranda.html
+            - listitem [ref=e14]:
+              - link "Pencarian" [ref=e15] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/search.html
+            - listitem [ref=e17]:
+              - link "Direktori" [ref=e18] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/direktori.html
+              - generic [ref=e20]:
+                - list [ref=e21]:
+                  - listitem [ref=e22]:
+                    - link "Klasifikasi" [ref=e23] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/direktori.html
+                    - list [ref=e25]:
+                      - listitem [ref=e26]:
+                        - link "SEMUA" [ref=e27] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori.html
+                      - listitem [ref=e29]:
+                        - link "Pidana Militer" [ref=e30] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/pidana-militer-1.html
+                      - listitem [ref=e31]:
+                        - link "Perdata Khusus" [ref=e32] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/perdata-khusus.html
+                      - listitem [ref=e33]:
+                        - link "Perdata Agama" [ref=e34] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/perdata-agama-1.html
+                      - listitem [ref=e35]:
+                        - link "Pidana Khusus" [ref=e36] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/pidana-khusus-1.html
+                      - listitem [ref=e37]:
+                        - link "Paten" [ref=e38] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/paten-1.html
+                      - listitem [ref=e39]:
+                        - link "Sengketa Kewenangan Mengadili" [ref=e40] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/sengketa-kewenangan-mengadili-1.html
+                      - listitem [ref=e41]:
+                        - link "Perdata" [ref=e42] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/perdata-1.html
+                      - listitem [ref=e43]:
+                        - link "Pajak" [ref=e44] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/pajak-2.html
+                      - listitem [ref=e45]:
+                        - link "TUN" [ref=e46] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/tun-1.html
+                      - listitem [ref=e47]:
+                        - link "Pidana Umum" [ref=e48] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/pidana-umum-1.html
+                - list [ref=e49]:
+                  - listitem [ref=e50]:
+                    - link "Putus" [ref=e51] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/putus.html
+                    - list [ref=e53]:
+                      - listitem [ref=e54]:
+                        - link "2026" [ref=e55] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/putus/tahun/2026.html
+                      - listitem [ref=e57]:
+                        - link "2025" [ref=e58] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/putus/tahun/2025.html
+                      - listitem [ref=e60]:
+                        - link "2024" [ref=e61] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/putus/tahun/2024.html
+                      - listitem [ref=e63]:
+                        - link "2023" [ref=e64] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/putus/tahun/2023.html
+                      - listitem [ref=e66]:
+                        - link "2022" [ref=e67] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/putus/tahun/2022.html
+                      - listitem [ref=e69]:
+                        - link "Selengkapnya" [ref=e70] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/putus.html
+                - list [ref=e72]:
+                  - listitem [ref=e73]:
+                    - link "Register" [ref=e74] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/regis.html
+                    - list [ref=e76]:
+                      - listitem [ref=e77]:
+                        - link "2026" [ref=e78] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/regis/tahun/2026.html
+                      - listitem [ref=e80]:
+                        - link "2025" [ref=e81] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/regis/tahun/2025.html
+                      - listitem [ref=e83]:
+                        - link "2024" [ref=e84] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/regis/tahun/2024.html
+                      - listitem [ref=e86]:
+                        - link "2023" [ref=e87] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/regis/tahun/2023.html
+                      - listitem [ref=e89]:
+                        - link "2022" [ref=e90] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/regis/tahun/2022.html
+                      - listitem [ref=e92]:
+                        - link "Selengkapnya" [ref=e93] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/regis.html
+                - list [ref=e95]:
+                  - listitem [ref=e96]:
+                    - link "Upload" [ref=e97] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/upload.html
+                    - list [ref=e99]:
+                      - listitem [ref=e100]:
+                        - link "2026" [ref=e101] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/upload/tahun/2026.html
+                      - listitem [ref=e103]:
+                        - link "2025" [ref=e104] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/upload/tahun/2025.html
+                      - listitem [ref=e106]:
+                        - link "2024" [ref=e107] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/upload/tahun/2024.html
+                      - listitem [ref=e109]:
+                        - link "2023" [ref=e110] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/upload/tahun/2023.html
+                      - listitem [ref=e112]:
+                        - link "2022" [ref=e113] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/index/tahunjenis/upload/tahun/2022.html
+                      - listitem [ref=e115]:
+                        - link "Selengkapnya" [ref=e116] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/periode/tahunjenis/upload.html
+                - list [ref=e118]:
+                  - listitem [ref=e119]:
+                    - link "Putusan Penting" [ref=e120] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/direktori/pilihan.html
+                  - listitem [ref=e122]:
+                    - link "Kompilasi Kaidah Hukum" [ref=e123] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/kaidah.html
+                  - listitem [ref=e125]:
+                    - link "Restatement" [ref=e126] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/restatement.html
+                  - listitem [ref=e128]:
+                    - link "Rumusan Kamar" [ref=e129] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/rumusan_kamar.html
+                  - listitem [ref=e131]:
+                    - link "Rumusan Rakernas" [ref=e132] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/rumusan_rakernas.html
+                  - listitem [ref=e134]:
+                    - link "Yurisprudensi" [ref=e135] [cursor=pointer]:
+                      - /url: https://putusan3.mahkamahagung.go.id/yurisprudensi.html
+            - listitem [ref=e137]:
+              - link "Pengadilan" [ref=e138] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/pengadilan.html
+              - list [ref=e140]:
+                - listitem [ref=e141]:
+                  - link " SEMUA" [ref=e142] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan.html
+                    - generic [ref=e143]:
+                      - generic [ref=e144]: 
+                      - text: SEMUA
+                - listitem [ref=e145]:
+                  - link "Mahkamah Agung" [ref=e146] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/mahkamah-agung.html
+                - listitem [ref=e148]:
+                  - link "Peradilan Umum" [ref=e149] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/umum.html
+                - listitem [ref=e151]:
+                  - link "Peradilan Agama" [ref=e152] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/agama.html
+                - listitem [ref=e154]:
+                  - link "Peradilan Militer" [ref=e155] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/militer.html
+                - listitem [ref=e157]:
+                  - link "Peradilan Tata Usaha Negara" [ref=e158] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/tun.html
+                - listitem [ref=e160]:
+                  - link "Pengadilan Pajak" [ref=e161] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/pengadilan/index/ditjen/pengadilan-pajak.html
+            - listitem [ref=e163]:
+              - link "Peraturan" [ref=e164] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/peraturan.html
+            - listitem [ref=e166]:
+              - link "Tentang" [ref=e167] [cursor=pointer]:
+                - /url: https://putusan3.mahkamahagung.go.id/tentang.html
+              - list [ref=e169]:
+                - listitem [ref=e170]:
+                  - link "Petunjuk" [ref=e171] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/panduan/index.html
+                - listitem [ref=e173]:
+                  - link "RSS" [ref=e174] [cursor=pointer]:
+                    - /url: https://putusan3.mahkamahagung.go.id/rss.html
+    - generic [ref=e177]:
+      - list [ref=e178]:
+        - listitem [ref=e179]:
+          - link "Beranda" [ref=e180] [cursor=pointer]:
+            - /url: https://putusan3.mahkamahagung.go.id/beranda.html
+        - listitem [ref=e181]:
+          - text: /
+          - link "Pengadilan" [ref=e182] [cursor=pointer]:
+            - /url: https://putusan3.mahkamahagung.go.id/pengadilan.html
+        - listitem [ref=e183]:
+          - text: /
+          - link "MAHKAMAH AGUNG" [ref=e184] [cursor=pointer]:
+            - /url: https://putusan3.mahkamahagung.go.id/pengadilan/profil/pengadilan/mahkamah-agung.html
+        - listitem [ref=e185]:
+          - text: /
+          - link "Perdata" [ref=e186] [cursor=pointer]:
+            - /url: https://putusan3.mahkamahagung.go.id/direktori/index/pengadilan/mahkamah-agung/kategori/perdata-1.html
+      - heading "Putusan MAHKAMAH AGUNG 601 K/Pdt/2015" [level=1] [ref=e187]: Putusan MAHKAMAH AGUNG601 K/Pdt/2015
+    - generic [ref=e188]:
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - generic [ref=e191]:
+            - generic [ref=e192]:
+              - generic [ref=e193]:
+                - generic [ref=e196]:
+                  - tablist [ref=e197]:
+                    - tab [expanded] [selected] [ref=e198]:
+                      - link "Putusan" [ref=e199] [cursor=pointer]:
+                        - /url: "#tabs-1"
+                  - tabpanel "Putusan" [ref=e201]:
+                    - list [ref=e203]:
+                      - table [ref=e204]:
+                        - rowgroup [ref=e205]:
+                          - row [ref=e206]:
+                            - cell [ref=e207]:
+                              - heading [level=2] [ref=e208]:
+                                - strong [ref=e209]: Putusan MAHKAMAH AGUNG Nomor 601 K/Pdt/2015
+                                - text: Tanggal 31 Agustus 2015 —NINE AM Ltd. VS PT. BANGUN KARYA PRATAMA LESTARI
+                          - row [ref=e210]:
+                            - cell "Nomor" [ref=e211]
+                            - cell "601 K/Pdt/2015" [ref=e212]
+                          - row [ref=e213]:
+                            - cell "Tingkat Proses" [ref=e214]
+                            - cell "Kasasi" [ref=e215]
+                          - row [ref=e216]:
+                            - cell "Klasifikasi" [ref=e217]
+                            - cell [ref=e218]:
+                              - link "Perdata" [ref=e219] [cursor=pointer]:
+                                - /url: https://putusan3.mahkamahagung.go.id/direktori/index/kategori/perdata-1.html
+                          - row [ref=e220]:
+                            - cell "Kata Kunci" [ref=e221]
+                            - cell "Perikatan" [ref=e222]
+                          - row [ref=e223]:
+                            - cell "Tahun" [ref=e224]
+                            - cell "2015" [ref=e225]
+                          - row [ref=e226]:
+                            - cell "Tanggal Register" [ref=e227]
+                            - cell "—" [ref=e228]
+                          - row [ref=e229]:
+                            - cell "Lembaga Peradilan" [ref=e230]
+                            - cell [ref=e231]:
+                              - link "MAHKAMAH AGUNG" [ref=e232] [cursor=pointer]:
+                                - /url: https://putusan3.mahkamahagung.go.id/pengadilan/profil/pengadilan/mahkamah-agung.html
+                          - row [ref=e233]:
+                            - cell "Jenis Lembaga Peradilan" [ref=e234]
+                            - cell "MA" [ref=e235]
+                          - row [ref=e236]:
+                            - cell "Hakim Ketua" [ref=e237]
+                            - cell "H. Ahmad Kamil" [ref=e238]
+                          - row [ref=e239]:
+                            - cell "Hakim Anggota" [ref=e240]
+                            - cell "Sudrajad Dimyati, H. Hamdi" [ref=e241]
+                          - row [ref=e242]:
+                            - cell "Amar" [ref=e243]
+                            - cell "Tolak" [ref=e244]
+                          - row [ref=e245]:
+                            - cell "Catatan Amar" [ref=e246]
+                            - cell "—" [ref=e247]
+                          - row [ref=e248]:
+                            - cell "Tanggal Musyawarah" [ref=e249]
+                            - cell "—" [ref=e250]
+                          - row [ref=e251]:
+                            - cell "Tanggal Dibacakan" [ref=e252]
+                            - cell "31 Agustus 2015" [ref=e253]
+                          - row [ref=e254]:
+                            - cell "Kaidah" [ref=e255]
+                            - cell "—" [ref=e256]
+                          - row [ref=e257]:
+                            - cell "Status" [ref=e258]
+                            - cell "Berkekuatan Hukum Tetap" [ref=e259]
+                          - row [ref=e260]:
+                            - cell "Abstrak" [ref=e261]
+                            - cell [ref=e262]
+                - generic [ref=e263]:
+                  - generic [ref=e264]:
+                    - tab [ref=e265]:
+                      - heading " Lampiran" [level=5] [ref=e266]:
+                        - generic [ref=e268] [cursor=pointer]:
+                          - generic [ref=e269]: 
+                          - text:  Lampiran
+                    - tabpanel " Putusan Terkait" [ref=e270]:
+                      - list [ref=e273]:
+                        - listitem [ref=e274]:
+                          - generic [ref=e275]:
+                            - generic [ref=e276]: 
+                            - text: Download Zip
+                        - listitem
+                        - listitem [ref=e277]:
+                          - link "601_K/Pdt/2015.zip" [ref=e278] [cursor=pointer]:
+                            - /url: https://putusan3.mahkamahagung.go.id/direktori/download_file/50cde71d7af1f4b71af435d652c0421f/zip/2e115c98ee7a44ea08384d9f70d41b7a
+                        - listitem [ref=e279]:
+                          - generic [ref=e280]:
+                            - generic [ref=e281]: 
+                            - text: Download PDF
+                        - listitem
+                        - listitem [ref=e282]:
+                          - link "601_K/Pdt/2015.pdf" [ref=e283] [cursor=pointer]:
+                            - /url: https://putusan3.mahkamahagung.go.id/direktori/download_file/50cde71d7af1f4b71af435d652c0421f/pdf/2e115c98ee7a44ea08384d9f70d41b7a
+                  - generic [ref=e284]:
+                    - tab [ref=e285]:
+                      - heading " Putusan Terkait" [level=5] [ref=e286]:
+                        - generic [ref=e288] [cursor=pointer]:
+                          - generic [ref=e289]: 
+                          - text:  Putusan Terkait
+                    - tabpanel " Putusan Terkait" [ref=e290]:
+                      - generic [ref=e291]:
+                        - generic [ref=e292]:
+                          - list [ref=e293]:
+                            - listitem [ref=e294]:
+                              - strong [ref=e295]:
+                                - text: Kasasi
+                                - strong [ref=e296]:
+                                  - text: ":"
+                                  - link "601 K/Pdt/2015" [ref=e297] [cursor=pointer]:
+                                    - /url: https://putusan3.mahkamahagung.go.id/direktori/putusan/2e115c98ee7a44ea08384d9f70d41b7a.html
+                                  - strong [ref=e298]:
+                                    - text: Lainnya
+                                    - strong [ref=e299]:
+                                      - text: ": 451/PDt.G/2012/PN.Jak.Bar"
+                                      - strong [ref=e300]:
+                                        - text: Lainnya
+                                        - strong [ref=e301]: ": 48/PDT/2014/PT.DKI"
+                            - strong:
+                              - strong:
+                                - strong
+                          - strong:
+                            - strong:
+                              - strong
+                        - strong:
+                          - strong:
+                            - strong
+                      - strong:
+                        - strong:
+                          - strong
+                    - strong:
+                      - strong:
+                        - strong
+                  - strong [ref=e302]:
+                    - strong [ref=e303]:
+                      - strong [ref=e304]:
+                        - generic [ref=e305]:
+                          - tab [ref=e306]:
+                            - heading " Statistik" [level=5] [ref=e307]:
+                              - generic [ref=e309] [cursor=pointer]:
+                                - generic [ref=e310]: 
+                                - text:  Statistik
+                          - tabpanel " Statistik" [ref=e311]:
+                            - generic [ref=e313]:
+                              - generic "Jumlah view" [ref=e314]:
+                                - generic [ref=e315]: 
+                                - text: "2425"
+                              - generic "Jumlah download" [ref=e316]:
+                                - generic [ref=e317]: 
+                                - text: "3996"
+                - strong:
+                  - strong:
+                    - strong
+              - strong:
+                - strong:
+                  - strong
+            - strong [ref=e318]:
+              - strong [ref=e319]:
+                - strong [ref=e320]:
+                  - generic [ref=e321]:
+                    - separator [ref=e322]
+                    - button "Kirim Masukan" [ref=e323] [cursor=pointer]
+          - strong:
+            - strong:
+              - strong
+        - strong:
+          - strong:
+            - strong
+      - strong:
+        - strong:
+          - strong
+    - strong [ref=e324]:
+      - strong [ref=e325]:
+        - strong [ref=e326]:
+          - contentinfo [ref=e327]:
+            - generic [ref=e329]:
+              - generic:
+                - generic [ref=e331]:
+                  - paragraph [ref=e332]:
+                    - text: Publikasi Dokumen Elektronik
+                    - strong [ref=e333]: Putusan
+                    - text: seluruh Pengadilan di Indonesia
+                  - generic [ref=e334]:
+                    - generic [ref=e335]:
+                      - strong [ref=e336]: "Mahkamah Agung RI:"
+                      - text: Jl. Medan Merdeka Utara No. 9-13. Jakarta Pusat - DKI Jakarta Indonesia 10110
+                    - generic "Phone Number" [ref=e337]:
+                      - strong [ref=e338]: "Phone:"
+                    - text: (021) 384 3348
+                    - generic "Phone Number" [ref=e339]:
+                      - strong [ref=e340]: "Phone:"
+                    - text: (021) 381 0350
+                    - generic "Phone Number" [ref=e341]:
+                      - strong [ref=e342]: "Phone:"
+                    - text: (021) 345 7661
+                    - generic "Email Address" [ref=e343]:
+                      - strong [ref=e344]: "Email:"
+                    - text: info[at]mahkamahagung.go.id
+                - generic [ref=e346]:
+                  - heading "Direktori" [level=4] [ref=e347]
+                  - list [ref=e348]:
+                    - listitem [ref=e349]:
+                      - link "Putusan" [ref=e350] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/direktori.html
+                    - listitem [ref=e351]:
+                      - link "Peraturan Perundangan" [ref=e352] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/peraturan.html
+                    - listitem [ref=e353]:
+                      - link "Kompilasi Kaidah" [ref=e354] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/kaidah.html
+                    - listitem [ref=e355]:
+                      - link "Rumusan Kamar" [ref=e356] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/rumusan_kamar.html
+                    - listitem [ref=e357]:
+                      - link "Rumusan Rakernas" [ref=e358] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/rumusan_rakernas.html
+                    - listitem [ref=e359]:
+                      - link "Restatement" [ref=e360] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/restatement.html
+                    - listitem [ref=e361]:
+                      - link "Yurisprudensi" [ref=e362] [cursor=pointer]:
+                        - /url: https://putusan3.mahkamahagung.go.id/yurisprudensi.html
+                - generic [ref=e364]:
+                  - heading "Putusan Terbaru" [level=4] [ref=e365]
+                  - generic [ref=e366]:
+                    - generic [ref=e368]:
+                      - heading [level=4] [ref=e370]:
+                        - link "PA MAKASSAR Nomor 666/Pdt.G/2026/PA.Mks" [ref=e371] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf1c3ea662c10c0b56c323130343532.html
+                      - list:
+                        - listitem [ref=e372]: 09 Oct 2026
+                    - generic [ref=e374]:
+                      - heading [level=4] [ref=e376]:
+                        - link "PA MAKASSAR Nomor 774/Pdt.P/2026/PA.Mks" [ref=e377] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf1c3ea09c42638b0f1323130323137.html
+                      - list:
+                        - listitem [ref=e378]: 09 Oct 2026
+                    - generic [ref=e380]:
+                      - heading [level=4] [ref=e382]:
+                        - link "PA MAKASSAR Nomor 783/Pdt.P/2026/PA.Mks" [ref=e383] [cursor=pointer]:
+                          - /url: https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf1c3ea2eb6a2e0b83d323130333139.html
+                      - list:
+                        - listitem [ref=e384]: 09 Oct 2026
+            - generic [ref=e388]: Dikelola oleh Kepaniteraan Mahkamah Agung Republik Indonesia © 2026. Hak Cipta dan Kekayaan Intelektual dilindungi Undang-Undang. Halaman ini dibuka dalam waktu 1.7688 / 0.1355 detik. 7.56MB
+  - strong:
+    - strong: 

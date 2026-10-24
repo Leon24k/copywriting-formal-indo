@@ -1,0 +1,173 @@
+# salah	benar	kategori	catatan
+# Dipakai scripts/lint.py. Kolom dipisah TAB. "re:" = regex (IGNORECASE; pakai (?-i:...) untuk peka huruf).
+# kategori: ejaan (KBBI VI/EYD V) | hukum (Lampiran II UU 12/2011, kaidah naskah) | surat | gaya (dilaporkan sebagai INFO).
+# Diverifikasi 2026-10-24: kbbi.kemendikdasmen.go.id (KBBI VI 6.1), ejaan.kemendikdasmen.go.id (EYD V).
+# Sengaja TIDAK dimasukkan karena baku: tak, besok, esok, detail, wanprestasi, sah. Pengecualian istilah undang-undang: Debitor/Kreditor (UU 37/2004), sertipikat (hukum pertanahan).
+#
+# --- serapan & bentuk tidak baku (KBBI VI) ---
+aktifitas	aktivitas	ejaan	
+efektifitas	efektivitas	ejaan	
+produktifitas	produktivitas	ejaan	
+analisa	analisis	ejaan	
+apotik	apotek	ejaan	
+atlit	atlet	ejaan	
+atmosfir	atmosfer	ejaan	
+otentik	autentik	ejaan	KBBI VI: otentik -> autentik
+cabe	cabai	ejaan	
+cidera	cedera	ejaan	
+cidera janji	cedera janji	ejaan	
+cinderamata	cenderamata	ejaan	
+detil	detail	ejaan	
+diagnosa	diagnosis	ejaan	
+elit	elite	ejaan	
+faham	paham	ejaan	
+frekwensi	frekuensi	ejaan	
+hakekat	hakikat	ejaan	
+handal	andal	ejaan	
+himbau	imbau	ejaan	
+himbauan	imbauan	ejaan	
+hirarki	hierarki	ejaan	
+hutang	utang	ejaan	
+ijasah	ijazah	ejaan	
+ijin	izin	ejaan	
+perijinan	perizinan	ejaan	
+isteri	istri	ejaan	
+jadual	jadwal	ejaan	
+jaman	zaman	ejaan	
+kaedah	kaidah	ejaan	
+karir	karier	ejaan	
+katagori	kategori	ejaan	
+kenapa	mengapa	ejaan	KBBI: kenapa berlabel cakapan
+komplit	komplet	ejaan	
+konkrit	konkret	ejaan	
+kongkrit	konkret	ejaan	
+kongkret	konkret	ejaan	
+kwalitas	kualitas	ejaan	
+kwalifikasi	kualifikasi	ejaan	
+kwitansi	kuitansi	ejaan	
+menejemen	manajemen	ejaan	
+managemen	manajemen	ejaan	
+merk	merek	ejaan	
+mesjid	masjid	ejaan	
+metoda	metode	ejaan	
+mubadir	mubazir	ejaan	
+nafas	napas	ejaan	
+nasehat	nasihat	ejaan	
+Nopember	November	ejaan	
+Pebruari	Februari	ejaan	
+obyek	objek	ejaan	
+obyektif	objektif	ejaan	
+subyek	subjek	ejaan	
+perduli	peduli	ejaan	
+pondasi	fondasi	ejaan	
+praktek	praktik	ejaan	
+propinsi	provinsi	ejaan	
+rapot	rapor	ejaan	
+resiko	risiko	ejaan	
+sekedar	sekadar	ejaan	
+silahkan	silakan	ejaan	
+sistim	sistem	ejaan	
+syaraf	saraf	ejaan	
+tauladan	teladan	ejaan	
+tehnik	teknik	ejaan	
+tehnologi	teknologi	ejaan	
+telpon	telepon	ejaan	
+terlanjur	telanjur	ejaan	
+trampil	terampil	ejaan	
+standarisasi	standardisasi	ejaan	
+legalisir	legalisasi	ejaan	verba: melegalisasi
+dilegalisir	dilegalisasi	ejaan	
+pengrusakan	perusakan	ejaan	
+akte	akta	ejaan	
+notariil	akta notaris / akta autentik	ejaan	tidak ada di KBBI
+foto kopi	fotokopi	ejaan	
+fotocopy	fotokopi	ejaan	
+kadaluarsa	kedaluwarsa	ejaan	
+kadaluwarsa	kedaluwarsa	ejaan	
+lembab	lembap	ejaan	
+koordinir	koordinasi / mengoordinasikan	ejaan	
+mengkoordinir	mengoordinasikan	ejaan	
+prosentase	persentase	ejaan	
+teoritis	teoretis	ejaan	
+ekstrim	ekstrem	ejaan	
+antri	antre	ejaan	
+merubah	mengubah	ejaan	
+dirubah	diubah	ejaan	
+mentaati	menaati	ejaan	
+memperkerjakan	mempekerjakan	ejaan	
+pengrajin	perajin	ejaan	
+mengenyampingkan	mengesampingkan	ejaan	
+nomer	nomor	ejaan	
+Jum'at	Jumat	ejaan	
+re:Jum’at	Jumat	ejaan	
+#
+# --- tanda tangan, kerja sama, kata depan (EYD V gabungan kata & kata depan) ---
+re:\bdi(?:\s+tanda\s*tangani|tanda\s+tangani)\b	ditandatangani	ejaan	EYD: berimbuhan awal+akhir -> serangkai
+re:\bmenanda\s+tangani\b	menandatangani	ejaan	
+re:\bpenanda\s+tanganan\b	penandatanganan	ejaan	
+tandatangan	tanda tangan	ejaan	
+tanda-tangan	tanda tangan	ejaan	
+bertandatangan	bertanda tangan	ejaan	
+penandatangan	penanda tangan (orang) / penandatanganan (proses)	ejaan	penandatangan tidak ada di KBBI; istilah resmi "Pejabat Penandatangan Kontrak" (LKPP) boleh dipertahankan
+kerjasama	kerja sama	ejaan	
+bekerjasama	bekerja sama	ejaan	
+tanggungjawab	tanggung jawab	ejaan	
+bertanggungjawab	bertanggung jawab	ejaan	
+pertanggung jawaban	pertanggungjawaban	ejaan	
+terimakasih	terima kasih	ejaan	
+dibawah	di bawah	ejaan	
+diatas	di atas	ejaan	
+disamping	di samping	ejaan	
+diantara	di antara	ejaan	
+dihadapan	di hadapan	ejaan	
+dimana	di mana	ejaan	
+dikemudian	di kemudian	ejaan	
+antar pihak	antarpihak	ejaan	
+non aktif	nonaktif	ejaan	
+non-aktif	nonaktif	ejaan	
+re:\bke-(dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\b	kedua / ke-2	ejaan	
+#
+# --- meterai, uang, singkatan ---
+materai	meterai	ejaan	KBBI VI
+bermaterai	bermeterai	ejaan	
+re:Rp\.\s?\d|Rp\s\d	Rp10.000,00	ejaan	EYD V: tanpa titik dan spasi setelah Rp
+re:\d,-(?!\d)	,00	ejaan	penulisan sen: Rp5.000,00
+re:Rp\s?6\.000	Rp10.000	hukum	tarif bea meterai Rp10.000 sejak UU 10/2020
+s/d	s.d. / sampai dengan	ejaan	
+a/n	a.n.	ejaan	
+u/p	u.p.	ejaan	
+dan / atau	dan/atau	ejaan	
+re:\bdan\s+atau\b	dan/atau	ejaan	
+#
+# --- kaidah surat ---
+re:Kepada\s+Yth	Yth.	surat	"Kepada" berlebihan
+re:\bYth\s*:	Yth.	surat	tanpa titik dua
+#
+# --- kaidah naskah hukum (Lampiran II UU 12/2011) ---
+re:M\s+E\s+M\s+U\s+T\s+U\s+S\s+K\s+A\s+N	MEMUTUSKAN:	hukum	tanpa spasi antarhuruf (butir 54)
+re:Ditetapkan\s+di\s*:	Ditetapkan di [kota]	hukum	tanpa titik dua (butir 164)
+re:mulai berlaku efektif	mulai berlaku	hukum	butir 152
+re:dimaksud\s+pada\s+(Pasal|huruf|angka|Diktum)\b	dimaksud dalam ...	hukum	butir 272: "dalam" untuk Pasal/huruf, "pada" untuk ayat
+re:dimaksud\s+dalam\s+ayat\b	dimaksud pada ayat	hukum	butir 272
+re:\bhuruf\s+[a-z],?\s+(dan|atau)\s+[a-z]\b	huruf a dan huruf b	hukum	kata "huruf" diulang
+re:ayat\s+\(\d+\)\s+[Pp]asal\s+ini	sebagaimana dimaksud pada ayat (..)	hukum	butir 275
+re:(?-i:Undang-undang)(?!an)	Undang-Undang	hukum	EYD: kapital tiap unsur nama dokumen
+re:selanjutnya\s+disebut\s+sebagai	selanjutnya disebut	hukum	butir 98
+re:\bpasal yang terdahulu	sebut nomor pasalnya	hukum	butir 280
+#
+# --- gaya (INFO): bukan salah eja, tetapi tidak dianjurkan dalam naskah hukum ---
+re:selambat-lambatnya	paling lambat	gaya	Lampiran II butir 256
+re:secepat-cepatnya	paling cepat	gaya	butir 256
+re:sekurang-kurangnya	paling sedikit (uang) / paling singkat (waktu) / paling rendah	gaya	butir 256
+re:sebanyak-banyaknya	paling banyak	gaya	butir 256
+re:\b(minimal|maksimal)\b	paling sedikit/paling banyak/paling singkat/paling lama	gaya	butir 255-256
+re:tanpa mengurangi|dengan tidak mengurangi	sebagaimana dimaksud dalam Pasal .. / kecuali ..	gaya	butir 251 (wajib untuk peraturan/keputusan)
+re:tersebut di atas	sebut rujukannya	gaya	butir 280
+re:adalah merupakan	adalah / merupakan	gaya	pleonasme
+re:terlampir bersama ini	bersama ini kami lampirkan / terlampir	gaya	pleonasme
+re:dengan sebenar-benarnya	dengan sebenarnya	gaya	
+re:atas perhatiannya	Atas perhatian Bapak/Ibu	gaya	
+re:\bsesuai\s+(?!dengan)(ketentuan|peraturan|perjanjian|keputusan)	sesuai dengan ...	gaya	butir 281
+re:\byang mana\b	yang	gaya	kalke "which"
+re:\b(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\s+\(\d+\)	angka dulu: 2 (dua)	gaya	konvensi Lampiran II butir 86 (EYD juga membolehkan huruf dulu; pilih satu & konsisten)
+re:\bdalam rangka\b	(sering mubazir; hapus atau "untuk")	gaya	
