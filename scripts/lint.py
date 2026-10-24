@@ -60,7 +60,14 @@ def baca_baris(path: Path):
         if teks.startswith("---"):  # buang frontmatter, pertahankan nomor baris
             akhir = next((i for i, b in enumerate(baris[1:], 1) if b.strip() == "---"), 0)
             baris = [""] * (akhir + 1) + baris[akhir + 1:]
-        return ["" if b.strip().startswith("%%") else b for b in baris]
+        hasil, dalam_kode = [], False
+        for b in baris:  # komentar %% dan isi blok kode ``` tidak diperiksa
+            if b.strip().startswith("```"):
+                dalam_kode = not dalam_kode
+                hasil.append("")
+            else:
+                hasil.append("" if dalam_kode or b.strip().startswith("%%") else b)
+        return hasil
     from docx import Document
     from docx.table import Table
     from docx.text.paragraph import Paragraph
@@ -68,14 +75,41 @@ def baca_baris(path: Path):
     hasil = []
     for el in doc.element.body.iterchildren():
         if el.tag.endswith("}p"):
-            hasil.append(Paragraph(el, doc).text)
+            hasil.append(_teks(Paragraph(el, doc)))
         elif el.tag.endswith("}tbl"):
             for row in Table(el, doc).rows:
-                sel = [c.text.strip() for c in row.cells]
+                sel = ["\n".join(_teks(q) for q in c.paragraphs).strip() for c in row.cells]
                 isi = sel[-1].split("\n") if sel else [""]
                 hasil.append(" | ".join(sel[:-1] + [isi[0]]))
                 hasil.extend(isi[1:])
     return hasil
+
+
+MONO = {"Consolas", "Courier New", "Courier", "Lucida Console", "Cascadia Mono"}
+
+
+def _teks(paragraf):
+    """Teks paragraf .docx dengan penanda naskah: miring -> *x*, monospasi -> `x`,
+    supaya aturan istilah asing dan kode berlaku sama seperti pada naskah .md."""
+    keluar = []
+    for r in paragraf.runs:
+        t = r.text
+        if not t.strip():
+            keluar.append(t)
+        elif r.font.name in MONO:
+            keluar.append(f"`{t}`")
+        elif r.italic:
+            keluar.append(f"*{t}*")
+        else:
+            keluar.append(t)
+    return "".join(keluar) or paragraf.text
+
+
+ID_KEB = re.compile(r"\b(KF|KNF|FR|NFR|NF|REQ|KB|BR|AB|UC|KT)-(\d+)\b")
+KEB_SISTEM = {"KF", "KNF", "FR", "NFR", "NF", "REQ"}
+TAK_TERUKUR = re.compile(r"\b(?<!paling )(cepat|mudah|optimal|memadai|efisien|signifikan|selalu|tidak pernah|"
+                         r"sebisa mungkin|jika memungkinkan|dan lain-lain|dll|user friendly|ramah pengguna|"
+                         r"secepatnya|sesegera mungkin)\b", re.IGNORECASE)
 
 
 class Lint:
@@ -90,6 +124,7 @@ class Lint:
     def jalankan(self):
         aturan = muat_kata()
         for no, b in enumerate(self.baris, 1):
+            b = re.sub(r"`[^`]*`", lambda m: " " * len(m.group(0)), b)  # kode sebaris
             for pola, tingkat, benar, catatan in aturan:
                 for m in pola.finditer(b):
                     pesan = f"'{m.group(0)}' -> {benar}" + (f"  ({catatan})" if catatan else "")
@@ -102,6 +137,7 @@ class Lint:
         self.cek_istilah()
         self.cek_sk()
         self.cek_kontrak()
+        self.cek_spesifikasi()
         return sorted(self.temuan)
 
     def _cari(self, pola):
@@ -145,8 +181,8 @@ class Lint:
         for m in re.finditer(r"(?<![\d/.,])(\d{1,3}(?:\.\d{3})+|\d+)(,\d+)?\s*%?\s*\(([^)]+)\)", b):
             huruf = " ".join(m.group(3).lower().replace("-", " ").split())
             kata = huruf.split()
-            if not kata or kata[0] not in KATA_BILANGAN:
-                continue
+            if not kata or kata[0] not in KATA_BILANGAN or re.search(r"[×x]\s*$", b[:m.start()]):
+                continue  # bukan terbilang, atau ekspresi perkalian "3 × 24 (tiga kali dua puluh empat)"
             seharusnya = terbilang_teks(m.group(1) + (m.group(2) or ""))
             sisa = huruf[len(seharusnya):].split()
             if not huruf.startswith(seharusnya) or (sisa and sisa[0] in KATA_BILANGAN):
@@ -270,6 +306,42 @@ class Lint:
                 self.lapor(no, 1, "PERINGATAN", "SK", f"jenis sama, urutkan kronologis (tahun {t2} sebelum {t1})")
 
 
+    def cek_spesifikasi(self):
+        """FSD/SRS/BRD: ID kebutuhan unik & konsisten; pernyataan memakai "harus", terukur."""
+        definisi, lebar, awalan = {}, {}, set()
+        for no, b in enumerate(self.baris, 1):
+            for pre, angka in ID_KEB.findall(b):
+                lebar.setdefault(pre, set()).add(len(angka))
+                awalan.add(pre)
+            m = re.match(r"\s*(?:\d+\.\s+)?" + ID_KEB.pattern + r"\s*(?:\||:|\s)", b)
+            if not m:
+                continue
+            kode = f"{m.group(1)}-{m.group(2)}"
+            if kode in definisi:
+                self.lapor(no, 1, "GALAT", "SPEK", f"ID {kode} sudah dipakai pada baris {definisi[kode]}")
+                continue
+            definisi[kode] = no
+            if m.group(1) not in KEB_SISTEM:
+                continue
+            sel = [x.strip() for x in b.split("|")]
+            teks = sel[1] if len(sel) > 1 else b[m.end():]
+            if re.search(r"\bakan\b", teks):
+                self.lapor(no, 1, "PERINGATAN", "SPEK", f"{kode}: kebutuhan memakai 'harus', bukan 'akan'")
+            if re.search(r"\bwajib\b", teks, re.IGNORECASE):
+                self.lapor(no, 1, "INFO", "SPEK", f"{kode}: BSN PSN 08 memakai 'harus', bukan 'wajib', di spesifikasi")
+            for t in TAK_TERUKUR.finditer(teks):
+                self.lapor(no, 1, "PERINGATAN", "SPEK",
+                           f"{kode}: '{t.group(0)}' tidak terukur/tidak dapat diuji; nyatakan dengan angka dan kondisi")
+            if not re.search(r"\b(harus|tidak boleh|sebaiknya|boleh|dapat)\b", teks, re.IGNORECASE) \
+                    and not re.fullmatch(r"[\[\]. ]*", teks.strip("[]. ") or ""):
+                self.lapor(no, 1, "INFO", "SPEK", f"{kode}: pernyataan kebutuhan tanpa kata modal (harus/tidak boleh/sebaiknya/boleh)")
+        for pre, lebar_set in lebar.items():
+            if len(lebar_set) > 1:
+                self.lapor(1, 1, "INFO", "SPEK", f"nomor {pre}- tidak berlebar tetap ({sorted(lebar_set)} digit)")
+        if {"KF", "FR"} <= awalan or {"KNF", "NFR"} <= awalan:
+            self.lapor(1, 1, "PERINGATAN", "SPEK", "dua skema ID dipakai bersamaan (KF/FR atau KNF/NFR); pilih satu")
+
+
 # Hierarki Pasal 7-8 UU 12/2011; peringkat kecil = lebih tinggi.
 HIERARKI = [
     (r"Undang-Undang Dasar", 0),
@@ -293,6 +365,8 @@ def main():
     ap.add_argument("berkas", nargs="+")
     ap.add_argument("--tanpa-isian", action="store_true", help="jangan laporkan placeholder/isian kosong")
     a = ap.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # konsol Windows
     galat = 0
     for berkas in a.berkas:
         temuan = Lint(baca_baris(Path(berkas)), isian=not a.tanpa_isian).jalankan()

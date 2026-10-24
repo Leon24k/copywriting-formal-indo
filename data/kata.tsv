@@ -171,3 +171,33 @@ re:\bsesuai\s+(?!dengan)(ketentuan|peraturan|perjanjian|keputusan)	sesuai dengan
 re:\byang mana\b	yang	gaya	kalke "which"
 re:\b(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\s+\(\d+\)	angka dulu: 2 (dua)	gaya	konvensi Lampiran II butir 86 (EYD juga membolehkan huruf dulu; pilih satu & konsisten)
 re:\bdalam rangka\b	(sering mubazir; hapus atau "untuk")	gaya	
+sekertaris	sekretaris	ejaan	
+# --- gaya formal umum (references/gaya-formal.md; kategori gaya = INFO) ---
+re:\b(?:melakukan|dilakukan(?:nya)?)\s+(?:pe\w+an|ke\w+an|\w+asi|update|backup|instalasi|analisa|analisis)\b	verba langsung: memeriksa, mencadangkan, diuji	gaya	nominalisasi bertele-tele
+re:\bmemainkan peran\b	berperan	gaya	kalke "play a role"
+re:\bmengambil tempat\b	berlangsung / diadakan	gaya	kalke "take place"
+re:\bdisebabkan karena\b	disebabkan oleh / karena	gaya	pleonasme
+re:\bberdasarkan\s+(?:atas|pada)\b	berdasarkan	gaya	pleonasme
+re:\bsejak dari\b	sejak / dari	gaya	pleonasme
+re:\bdemi untuk\b	demi / untuk	gaya	pleonasme
+re:\bagar supaya\b	agar / supaya	gaya	pleonasme
+re:\bsangat\s+\w+\s+sekali\b	sangat ... / ... sekali	gaya	pleonasme
+re:\bpara\s+(\w+)-\1\b	para + bentuk tunggal	gaya	jamak ganda
+re:\bantara lain\b[^.]*\b(?:dll|dsb|dan lain-lain|dan sebagainya)\b	hapus "dll./dsb." setelah "antara lain"	gaya	pleonasme
+re:\bterdiri dari\b	terdiri atas	gaya	dipakai Badan Bahasa; sebagian ahli membolehkan "dari"
+re:\b(?:user friendly|ramah pengguna|sebisa mungkin|jika memungkinkan|seoptimal mungkin)\b	nyatakan dengan angka/kondisi terukur	gaya	ISO/IEC/IEEE 29148 5.2.7
+#
+# --- ejaan teknis ---
+re:\bdi\s+(?:akses|input|proses|gunakan|lakukan|buat|kirim|simpan|hapus|ubah|tampilkan|setujui|update|upload|download|install)\b	imbuhan di- dirangkai: diakses, diproses	ejaan	di- pasif ditulis serangkai
+kedepannya	ke depan	ejaan	kata depan dipisah
+autentifikasi	autentikasi	ejaan
+otentifikasi	autentikasi	ejaan
+re:\b(?:meng|meny|me)(?:update|generate|upload|download|install|review|input|delete|cancel|approve)\b	verba Indonesia (memperbarui, menghasilkan, mengunggah, mengunduh, memasang, meninjau, memasukkan, menghapus, membatalkan, menyetujui) atau mem-*review*	ejaan	EYD tanda hubung #7
+re:\b(?:non\s+fungsional|non-fungsional)\b	nonfungsional	ejaan	bentuk terikat serangkai
+re:\bantar\s+muka\b	antarmuka	ejaan
+re:\bmulti\s+(?:pengguna|platform)\b	multipengguna / multiplatform	ejaan
+re:(?<!pukul )(?<![\d:])\b(?:[01]?\d|2[0-3]):[0-5]\d\s*(?:WIB|WITA|WIT)\b	pukul 09.00 WIB (titik)	ejaan	EYD V tanda titik #7
+re:\bpukul\s+(?:[01]?\d|2[0-3]):[0-5]\d\b	pukul 09.00 (titik)	ejaan	EYD V tanda titik #7
+#
+# --- istilah asing tanpa cetak miring (INFO; ikuti gaya rumah bila berbeda) ---
+re:(?<![*\w`])(?:backup|restore|download|upload|update|upgrade|password|username|login|logout|website|software|hardware|deploy|deployment|troubleshooting|stakeholder|checklist|deadline|timeline|dashboard|setting|maintenance|downtime|rollback|snapshot|failover|firewall|endpoint|payload|cache|user)(?![*\w`])	padanan Indonesia (lihat gaya-formal.md §5) atau cetak miring *...*	gaya	istilah asing

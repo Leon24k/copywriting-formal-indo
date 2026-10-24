@@ -62,6 +62,24 @@ def test_lint_tidak_positif_palsu():
     assert not [t for t in Lint(bersih.splitlines()).jalankan() if t[2] != "INFO"]
 
 
+def test_lint_spesifikasi_dan_gaya():
+    naskah = "\n".join([
+        "KF-001 | Sistem akan menampilkan saldo dengan cepat. | Wajib Ada",
+        "KF-001 | Sistem harus menyimpan data. | Wajib Ada",
+        "KNF-001 | Sistem harus mengirim notifikasi paling cepat 1 menit setelah transaksi. | Kinerja",
+        "Petugas melakukan pengecekan pada pukul 09:00 WIB dan data di akses.",
+        "Tim memakai *backup* harian dan skrip `backup_db.sh`.",
+    ])
+    temuan = Lint(naskah.splitlines()).jalankan()
+    pesan = " | ".join(t[4] for t in temuan)
+    assert "ID KF-001 sudah dipakai" in pesan
+    assert "'harus', bukan 'akan'" in pesan and "'cepat' tidak terukur" in pesan
+    assert not any(t[0] == 3 and t[3] == "SPEK" and t[2] != "INFO" for t in temuan), "paling cepat = frasa baku"
+    for kata in ("melakukan pengecekan", "pukul 09:00", "di akses"):
+        assert kata in pesan, kata
+    assert not any(t[0] == 5 for t in temuan), "istilah miring & kode tidak ditandai"
+
+
 def test_semua_template_build_dan_lint():
     with tempfile.TemporaryDirectory() as tmp:
         for tpl in sorted((AKAR / "templates").glob("*.md")):

@@ -1,95 +1,108 @@
-# dokumen-hukum-indonesia
+# copywriting-formal-indo
 
-Skill Claude Code untuk menyusun dan memeriksa **dokumen hukum/formal berbahasa Indonesia**
-dalam bentuk **Word (.docx)**. Cakupannya: perjanjian, PKS, MoU, NDA, addendum, surat kuasa, SK,
-peraturan direksi, naskah dinas, PKWT, surat peringatan, berita acara, somasi, dan keputusan
-sirkuler. Dokumen mengikuti KUHPerdata, Lampiran II UU 12/2011, ANRI 5/2021, EYD V, dan KBBI VI.
+Skill Claude Code untuk **menulis, menyunting, dan memeriksa dokumen formal berbahasa Indonesia**
+(ragam baku, kalimat efektif) dan menghasilkannya sebagai **Word (.docx)**.
+
+| Domain | Contoh dokumen |
+|---|---|
+| Teknis & korporat | kebijakan, SOP/prosedur gaya ISO dan perbankan, prosedur backup–restore, DRP/BCP, BRD, FSD/SRS/SKPL, TSD/SDD/DPPL, laporan |
+| Naskah dinas | SK, peraturan direksi/rektor, surat edaran, surat tugas, nota dinas, surat keterangan |
+| Hukum | perjanjian, PKS, MoU, NDA, addendum, surat kuasa, PKWT, surat peringatan, berita acara, somasi, keputusan sirkuler |
+
+Acuan: EYD V, KBBI VI, PASTI Badan Bahasa, BSN PSN 08, ISO/IEC/IEEE 29148, ISO/IEC 27001:2022,
+ISO 22301, POJK 11/POJK.03/2022, PADK OJK 1/2026, SEOJK 29/2022, Lampiran II UU 12/2011,
+ANRI 5/2021, dan KUHPerdata. Riset dilakukan per 24 Oktober 2026.
 
 Kerangka awal diilhami [claude-skill-indonesian-latex](https://github.com/dasarpemrograman/claude-skill-indonesian-latex)
-(router per jenis dokumen, daftar kata terlarang, checklist audit). Isinya ditulis ulang dan
-diperluas untuk dokumen legal.
+(router per jenis dokumen, daftar kata terlarang, checklist audit). Isinya ditulis ulang dan diperluas.
 
 ## Isi
 
 ```
-SKILL.md                      router, alur kerja, kaidah universal, checklist, belajar dari koreksi
-jenis/                        aturan per keluarga dokumen (dasar hukum, struktur, cacat umum)
-  kontrak.md                  perjanjian, PKS, MoU, NDA, addendum, utang piutang, sewa, jual beli
-  keputusan-naskah-dinas.md   SK, peraturan internal, surat edaran, surat tugas, nota dinas
-  kuasa.md                    surat kuasa khusus/litigasi/administratif/direksi
-  ketenagakerjaan.md          PKWT/PKWTT, surat peringatan, peraturan perusahaan
-  pernyataan-berita-acara-somasi.md
-  korporasi.md                keputusan sirkuler, risalah RUPS, pendapat hukum
+SKILL.md                       router, alur kerja, kaidah universal, checklist, belajar dari koreksi
+jenis/
+  kebijakan-sop.md             kebijakan, SOP, backup-restore, DRP/BCP, kendali dokumen (OJK, ISO)
+  spesifikasi.md               BRD, FSD/SRS/SKPL, TSD/SDD/DPPL, cara menulis kebutuhan
+  keputusan-naskah-dinas.md    SK, peraturan internal, surat edaran, surat tugas, nota dinas
+  kontrak.md · kuasa.md · ketenagakerjaan.md · pernyataan-berita-acara-somasi.md · korporasi.md
 references/
-  bahasa-hukum.md             pilihan kata, angka, rujukan, ejaan (Lampiran II, EYD V, KBBI VI)
-  wajib-notaris-meterai.md    akta notaris/PPAT, meterai, saksi, tanda tangan elektronik, bahasa
-  format-naskah.md            sintaks naskah -> Word, profil kertas/huruf/margin
-templates/                    26 kerangka siap isi (sintaks naskah)
-data/kata.tsv                 ~165 aturan ejaan/kaidah yang dibaca mesin (terverifikasi KBBI VI)
-data/kustom.tsv               koreksi yang dipelajari dari pengguna
+  gaya-formal.md               kalimat efektif, nominalisasi, kata modal, padanan istilah TI, notasi EYD
+  bahasa-hukum.md              Lampiran II UU 12/2011, angka, rujukan pasal
+  wajib-notaris-meterai.md     akta notaris/PPAT, meterai, saksi, tanda tangan elektronik
+  format-naskah.md             sintaks naskah -> Word, profil kertas/huruf/margin
+templates/                     29 kerangka siap isi
+data/kata.tsv                  181 aturan ejaan/gaya/kaidah yang dibaca mesin
+data/kustom.tsv                koreksi yang dipelajari dari pengguna
 scripts/
-  build_docx.py               naskah .md -> .docx (+ PDF pratinjau via LibreOffice)
-  lint.py                     pemeriksa .md / .docx
-  terbilang.py                angka/rupiah/tanggal -> huruf, hari dihitung
-tests/test_skill.py           uji: terbilang, lint, build semua template
+  build_docx.py                naskah -> .docx (+ PDF pratinjau via LibreOffice)
+  lint.py                      pemeriksa .md / .docx
+  terbilang.py                 angka/rupiah/tanggal -> huruf, hari dihitung
+tests/test_skill.py
 ```
 
-## Pemasangan
+## Fitur Word
 
-```bash
-git clone <repo-privat> ~/.claude/skills/dokumen-hukum-indonesia
-python -m pip install -r ~/.claude/skills/dokumen-hukum-indonesia/requirements.txt
-# opsional untuk pratinjau PDF: LibreOffice
-```
-
-Pemakaian di Claude Code cukup dengan bahasa biasa. Contoh: "buatkan PKS antara PT A dan
-Universitas B tentang magang", "periksa kontrak ini (lampirkan .docx)", "buat SK pembentukan
-panitia".
-
-## Pemakaian manual
-
-```bash
-python scripts/terbilang.py tanggal 2026-10-24   # Sabtu, tanggal 24 (dua puluh empat) bulan Oktober ...
-python scripts/terbilang.py rp 150000000         # Rp150.000.000,00 (seratus lima puluh juta rupiah)
-python scripts/lint.py naskah.md                 # atau dokumen.docx
-python scripts/build_docx.py naskah.md --pdf
-python tests/test_skill.py
-```
+- Profil `dokumen` (A4, Arial 11), `kontrak`, `keputusan` (F4, Bookman), dan `surat`.
+- Judul bernomor otomatis 1 / 1.1 / 1.1.1 memakai gaya Heading Word, dengan **daftar isi otomatis**.
+- Kepala halaman berisi nomor, judul, dan versi dokumen, plus **label klasifikasi**.
+  Kaki halaman "Halaman x dari y".
+- Tabel berkepala arsir dengan takarir **Tabel n.** dan **Gambar n.** otomatis.
+  Lebar kolom tidak memotong kata.
+- Blok perintah/kode monospasi berarsir, kotak catatan/PERHATIAN, sisip gambar.
+- Untuk dokumen hukum: pasal/ayat/huruf dengan indentasi gantung, kotak paraf di setiap halaman,
+  kotak meterai, dan blok tanda tangan yang tidak terpisah dari teks terakhir.
+- Hasil diverifikasi dengan render **MS Word** dan LibreOffice.
 
 ## Pemeriksa otomatis (lint)
 
 | Kode | Memeriksa |
 |---|---|
-| KATA | bentuk tidak baku dan kaidah naskah: meterai, ditandatangani, Rp10.000,00, Yth., "dalam Pasal / pada ayat", "huruf a dan huruf b", "paling lambat" |
-| TERBILANG | angka tidak cocok dengan huruf: `5.000.000 (lima ratus ribu)` |
+| KATA | ejaan (KBBI VI/EYD V), nominalisasi ("melakukan pengecekan"), kalke, pleonasme, istilah asing tanpa miring, "di akses", "mengupdate", "pukul 09:00", meterai, Rp |
+| SPEK | ID kebutuhan ganda atau dua skema, "akan" sebagai pengganti "harus", kata tidak terukur (cepat, mudah, tidak pernah), kebutuhan tanpa kata modal |
+| TERBILANG | angka tidak cocok dengan huruf |
 | HARI | nama hari tidak cocok dengan tanggal |
-| PASAL | pasal/ayat loncat atau ganda; rujukan ke pasal yang tidak ada |
-| ISTILAH | istilah definisi ditulis tidak konsisten ("pihak pertama" vs "PIHAK PERTAMA") |
-| SK | Menimbang tanpa "bahwa", urutan hierarki dan kronologi Mengingat, diktum KESATU..., klausul berlaku di diktum terakhir |
-| KONTRAK | forum sengketa ganda atau tidak ada, hukum yang berlaku, denda tanpa batas, keadaan kahar tanpa pasal, 1266 tanpa 1267, BANI tidak jelas |
+| PASAL | pasal/ayat loncat; rujukan ke pasal yang tidak ada |
+| ISTILAH | istilah definisi tidak konsisten |
+| SK | Menimbang, urutan hierarki dan kronologi Mengingat, diktum KESATU, klausul berlaku |
+| KONTRAK | forum ganda atau tidak ada, hukum yang berlaku, denda tanpa batas, keadaan kahar, 1266 tanpa 1267 |
 | ISIAN | sisa placeholder |
 
-Aturan lint diturunkan dari pembedahan 8 perjanjian nyata (Permendagri, LKPP, universitas, BUMN,
-swasta) dan 6 SK nyata (provinsi, kabupaten, KPU, UIN, BUMN, yayasan). Rinciannya ada di
-`jenis/kontrak.md` dan `jenis/keputusan-naskah-dinas.md`.
+Aturan diturunkan dari pembedahan dokumen nyata:
+- 8 perjanjian;
+- 6 SK;
+- 6 SOP/kebijakan (Pemkot Surakarta, universitas, Diskominfo Batam, Telkom, Bank Ina);
+- 5 SKPL/DPPL.
 
-## Perbedaan dengan repo acuan
+Rinciannya ada di file `jenis/`.
 
-| Repo acuan (LaTeX) | Skill ini |
-|---|---|
-| Output LaTeX | Output **.docx** (python-docx). Diuji di MS Word dan LibreOffice: F4/A4, indentasi gantung, paraf tiap halaman, kotak meterai, "Halaman x dari y", blok tanda tangan tidak terpisah dari teks |
-| Fokus akademik + surat | Fokus **dokumen hukum**: 26 template, dasar hukum per jenis, daftar wajib notaris/PPAT |
-| Daftar kata berisi kesalahan (otentik dianggap baku, "tak"/"besok" dianggap salah) | Diverifikasi ke KBBI VI daring (2026-10-24) |
-| "Self-improving loop" yang tidak benar-benar menerapkan apa pun | Koreksi pengguna dicatat terbuka di `data/kustom.tsv` dan langsung dipakai lint |
-| Pemeriksa KBBI daring yang rapuh (regex salah) | Lint luring dengan pemeriksaan struktural (terbilang, hari, pasal, SK, kontrak) dan uji otomatis |
+## Pemasangan
 
-## Status verifikasi dan batasan
+```bash
+git clone <repo-privat> ~/.claude/skills/copywriting-formal-indo
+python -m pip install -r ~/.claude/skills/copywriting-formal-indo/requirements.txt
+```
 
-- Rujukan hukum dikumpulkan dan diverifikasi per **24 Oktober 2026** dari sumber primer
-  (peraturan.go.id, JDIH, putusan MA, ejaan.kemendikdasmen.go.id, kbbi.kemendikdasmen.go.id).
-  Yang belum terverifikasi ditandai di file `jenis/`.
-- Bagian yang sedang bergerak:
-  - **UU Ketenagakerjaan baru** (Putusan MK 168/PUU-XXI/2023; target sekitar Oktober 2026);
-  - teks butir Lampiran II yang diubah UU 13/2022;
-  - rantai perubahan peraturan (mis. UU 12/2011 terakhir diubah UU 1/2026).
-- Dokumen yang dihasilkan adalah **draf** dan perlu ditinjau advokat/notaris sebelum ditandatangani.
+Pemakaian di Claude Code cukup dengan bahasa biasa. Contoh:
+- "buatkan SOP backup restore untuk core banking"
+- "rapikan narasi FSD ini biar formal"
+- "buat SK pembentukan tim"
+- "periksa kontrak ini" (lampirkan .docx)
+
+## Pemakaian manual
+
+```bash
+python scripts/lint.py naskah.md            # atau dokumen.docx
+python scripts/build_docx.py naskah.md --pdf
+python scripts/terbilang.py tanggal 2026-10-24
+python tests/test_skill.py
+```
+
+## Batasan
+
+- **Status yang bergerak:**
+  - UU Ketenagakerjaan baru (Putusan MK 168/PUU-XXI/2023);
+  - PP 33/2026 tentang PDP;
+  - ISO 9001:2026 yang masih dalam masa transisi;
+  - POJK 34/2025 untuk BPR, berlaku 18 Desember 2026.
+- **Belum terverifikasi:** status KBBI sebagian padanan istilah TI. Padanannya diambil dari PASTI Badan Bahasa.
+- **Hasil adalah draf.** Dokumen hukum perlu ditinjau advokat/notaris. Dokumen kepatuhan perlu dicocokkan dengan kebijakan internal dan regulator.
